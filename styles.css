@@ -157,7 +157,7 @@ button, input, select, textarea {
   border-bottom-color: var(--primary);
 }
 
-/* HEADER (Flipkart-Inspired) */
+/* HEADER */
 .site-header {
   position: sticky;
   top: 0;
@@ -214,7 +214,6 @@ button, input, select, textarea {
 .brand-tag {
   font-size: 0.68rem;
   color: rgba(255, 255, 255, 0.8);
-  letter-spacing: 0.03em;
 }
 
 .header-search-wrap {
@@ -325,7 +324,6 @@ button, input, select, textarea {
   font-weight: 600;
 }
 
-/* Sub-header */
 .sub-header {
   background: var(--primary-dark);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -490,61 +488,13 @@ button, input, select, textarea {
   display: block;
 }
 
-/* Category Strip (Flipkart Style) */
-.category-strip-wrap {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-}
-
-.category-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
-  overflow-x: auto;
-}
-
-.cat-chip {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  background: none;
-  border: none;
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  color: var(--text-muted);
-  font-weight: 600;
-  font-size: 0.82rem;
-  white-space: nowrap;
-  transition: all 0.18s;
-}
-
-.cat-icon {
-  font-size: 1.4rem;
-}
-
-.cat-chip:hover {
-  background: var(--surface-alt);
-  color: var(--text);
-}
-
-.cat-chip.active {
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-
 /* Promo Banner */
 .promo-banner {
   margin-top: 1.25rem;
   background: linear-gradient(110deg, #0f4c3a 0%, #1b6b53 100%);
   color: #fff;
   border-radius: var(--radius-md);
-  padding: 1.75rem 2rem;
+  padding: 1.65rem 2rem;
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 1.5rem;
@@ -554,13 +504,13 @@ button, input, select, textarea {
 
 .promo-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
-  margin: 0 0 0.6rem;
+  font-size: clamp(1.45rem, 2.7vw, 2.1rem);
+  margin: 0 0 0.5rem;
   line-height: 1.18;
 }
 
 .promo-sub {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.2rem;
   color: rgba(255, 255, 255, 0.86);
   max-width: 520px;
 }
@@ -574,7 +524,7 @@ button, input, select, textarea {
 .promo-image {
   border-radius: var(--radius-md);
   overflow: hidden;
-  height: 200px;
+  height: 190px;
 }
 
 .promo-image img {
@@ -585,7 +535,7 @@ button, input, select, textarea {
 
 /* Catalog & Filter Toolbar */
 .catalog-section {
-  padding-top: 1.4rem;
+  padding-top: 1.35rem;
   padding-bottom: 3.5rem;
 }
 
@@ -599,7 +549,7 @@ button, input, select, textarea {
   padding: 0.85rem 1.1rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.9rem;
 }
 
 .type-pills {
@@ -628,13 +578,7 @@ button, input, select, textarea {
 .sort-wrap {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-}
-
-.results-count {
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  font-weight: 600;
+  gap: 0.65rem;
 }
 
 .sort-wrap select {
@@ -642,6 +586,16 @@ button, input, select, textarea {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--bg);
+}
+
+.results-meta {
+  margin-bottom: 1rem;
+}
+
+.results-count {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
 }
 
 /* Product Grid */
@@ -712,22 +666,13 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
 }
 
 .item-price {
   font-size: 1.08rem;
   font-weight: 800;
   color: var(--primary);
-}
-
-.rating-pill {
-  background: #15803d;
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.15rem 0.45rem;
-  border-radius: 5px;
 }
 
 .item-meta {
@@ -757,7 +702,7 @@ button, input, select, textarea {
   color: var(--text-muted);
 }
 
-/* STEP-BY-STEP TRACKING (Flipkart Order Tracker Style) */
+/* Request Tabs & Step-by-Step Tracking */
 .section-pad {
   padding: 2rem 0 4rem;
 }
@@ -768,7 +713,7 @@ button, input, select, textarea {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .section-title {
@@ -780,6 +725,28 @@ button, input, select, textarea {
 .section-desc {
   margin: 0;
   color: var(--text-muted);
+}
+
+.req-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.req-tab {
+  padding: 0.58rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.req-tab.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
 }
 
 .tracking-list {
@@ -802,7 +769,7 @@ button, input, select, textarea {
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
 }
 
 .track-id {
@@ -816,7 +783,7 @@ button, input, select, textarea {
   grid-template-columns: repeat(4, 1fr);
   gap: 0.5rem;
   position: relative;
-  margin: 1rem 0 1.25rem;
+  margin: 1rem 0 1.15rem;
 }
 
 .track-step {
@@ -886,6 +853,16 @@ button, input, select, textarea {
   color: var(--text);
 }
 
+.owner-msg-banner {
+  background: var(--primary-soft);
+  border: 1px solid #b7dfd2;
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+  color: var(--primary-dark);
+}
+
 .track-actions {
   display: flex;
   flex-wrap: wrap;
@@ -893,6 +870,21 @@ button, input, select, textarea {
   gap: 0.65rem;
   padding-top: 0.9rem;
   border-top: 1px solid var(--surface-alt);
+}
+
+/* Upload Preview */
+.upload-box {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  background: var(--bg);
+}
+
+.upload-preview {
+  margin-top: 0.65rem;
+  max-height: 150px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
 }
 
 /* Panels & Forms */
@@ -955,60 +947,17 @@ button, input, select, textarea {
 }
 
 .status-pill {
-  padding: 0.22rem 0.65rem;
+  padding: 0.25rem 0.7rem;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 700;
   background: var(--primary-soft);
   color: var(--primary);
 }
 
-.status-pill.pending {
-  background: var(--recycle-bg);
-  color: var(--recycle);
-}
-
-/* Admin */
-.admin-stats-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.stat-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1.1rem;
-}
-
-.stat-box-label {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.stat-box-val {
-  font-family: var(--font-serif);
-  font-size: 1.6rem;
-  color: var(--primary);
-}
-
-.admin-table-wrap {
-  overflow-x: auto;
-}
-
-.admin-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.admin-table th, .admin-table td {
-  text-align: left;
-  padding: 0.72rem 0.6rem;
-  border-bottom: 1px solid var(--surface-alt);
+.status-pill.rejected {
+  background: #fef2f2;
+  color: #b91c1c;
 }
 
 /* Modals */
@@ -1196,9 +1145,6 @@ button, input, select, textarea {
   }
   .auth-left {
     display: none;
-  }
-  .admin-stats-row {
-    grid-template-columns: repeat(2, 1fr);
   }
   .header-inner {
     flex-wrap: wrap;

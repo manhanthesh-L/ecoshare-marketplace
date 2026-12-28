@@ -1,5 +1,5 @@
-// EcoShare — Flipkart-Inspired Reuse, Sell, Exchange & Donate Marketplace
-const STORAGE_KEY = 'ecoshare_state_v2';
+// EcoShare — Reuse, Sell, Exchange & Donate Marketplace
+const STORAGE_KEY = 'ecoshare_state_v3';
 
 const I18N = {
   en: {
@@ -15,22 +15,20 @@ const I18N = {
     manage_profile: 'Manage Profile',
     my_listings: 'My Listings',
     nav_recycle: 'Recycle Pickup',
-    nav_admin: 'Admin',
     logout: 'Logout',
     hero_title: 'Smart Second-Hand & Reuse Marketplace',
-    hero_subtitle: 'Buy affordable pre-loved items, exchange what you don’t use, donate to neighbours, or book doorstep recycling.',
+    hero_subtitle: 'Browse items shared by people nearby — buy at fair prices, exchange, or request free donations.',
     track_requests: 'Track My Requests',
     type_all: 'All',
-    type_sell: 'Second-Hand Sell',
-    type_exchange: 'Exchange / Swap',
-    type_donate: 'Donate (Free)',
+    type_sell: 'Price (Sell)',
+    type_exchange: 'Exchange',
+    type_donate: 'Free (Donate)',
     type_recycle: 'Recycle',
     recycle_title: 'Schedule Doorstep Recycling Pickup',
     recycle_desc: 'Book a verified collector for e-waste, paper, glass, or scrap metal.',
     book_pickup: 'Book a Pickup',
     confirm_pickup: 'Confirm Pickup',
-    scheduled_pickups: 'Scheduled Pickups',
-    admin_title: 'Admin & Moderation Panel'
+    scheduled_pickups: 'Scheduled Pickups'
   },
   kn: {
     login_heading: 'ಬಳಸಿದ ವಸ್ತುಗಳನ್ನು ಖರೀದಿಸಿ, ಮಾರಾಟ ಮಾಡಿ ಮತ್ತು ವಿನಿಮಯ ಮಾಡಿ.',
@@ -45,29 +43,27 @@ const I18N = {
     manage_profile: 'ಪ್ರೊಫೈಲ್ ನಿರ್ವಹಿಸಿ',
     my_listings: 'ನನ್ನ ಲಿಸ್ಟಿಂಗ್‌ಗಳು',
     nav_recycle: 'ರೀಸೈಕಲ್ ಪಿಕಪ್',
-    nav_admin: 'ಅಡ್ಮಿನ್',
     logout: 'ಲಾಗೌಟ್',
     hero_title: 'ಸ್ಮಾರ್ಟ್ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಮತ್ತು ಮರುಬಳಕೆ ಮಾರುಕಟ್ಟೆ',
-    hero_subtitle: 'ಕೈಗೆಟುಕುವ ದರದಲ್ಲಿ ಬಳಸಿದ ವಸ್ತುಗಳನ್ನು ಖರೀದಿಸಿ, ಮಾರಾಟ ಮಾಡಿ, ವಿನಿಮಯ ಮಾಡಿಕೊಳ್ಳಿ ಅಥವಾ ದಾನ ಮಾಡಿ.',
+    hero_subtitle: 'ಬೇರೆಯವರು ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ವಸ್ತುಗಳನ್ನು ನೋಡಿ — ಖರೀದಿಸಿ, ವಿನಿಮಯ ಮಾಡಿ ಅಥವಾ ಉಚಿತವಾಗಿ ಪಡೆಯಿರಿ.',
     track_requests: 'ವಿನಂತಿಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ',
     type_all: 'ಎಲ್ಲಾ',
-    type_sell: 'ಮಾರಾಟ (Second-Hand)',
-    type_exchange: 'ವಿನಿಮಯ (Exchange)',
-    type_donate: 'ದಾನ (ಉಚಿತ)',
+    type_sell: 'ಬೆಲೆ (ಮಾರಾಟ)',
+    type_exchange: 'ವಿನಿಮಯ',
+    type_donate: 'ಉಚಿತ (ದಾನ)',
     type_recycle: 'ರೀಸೈಕಲ್',
     recycle_title: 'ಮನೆ ಬಾಗಿಲಿಗೆ ರೀಸೈಕಲ್ ಪಿಕಪ್ ನಿಗದಿಪಡಿಸಿ',
     recycle_desc: 'ಇ-ತ್ಯಾಜ್ಯ, ಪೇಪರ್, ಗಾಜು ಅಥವಾ ಸ್ಕ್ರ್ಯಾಪ್ ಸಂಗ್ರಹಿಸಲು ಬುಕ್ ಮಾಡಿ.',
     book_pickup: 'ಪಿಕಪ್ ಬುಕ್ ಮಾಡಿ',
     confirm_pickup: 'ಪಿಕಪ್ ದೃಢೀಕರಿಸಿ',
-    scheduled_pickups: 'ನಿಗದಿತ ಪಿಕಪ್‌ಗಳು',
-    admin_title: 'ಅಡ್ಮಿನ್ ಫಲಕ'
+    scheduled_pickups: 'ನಿಗದಿತ ಪಿಕಪ್‌ಗಳು'
   }
 };
 
 const TRACKING_STEPS = ['Requested', 'Accepted by Owner', 'Pickup Scheduled', 'Completed'];
 
 const DEFAULT_STATE = {
-  loggedIn: false,
+  loggedIn: true,
   lang: 'en',
   user: {
     name: 'Ananya R.',
@@ -85,9 +81,6 @@ const DEFAULT_STATE = {
       condition: 'Like New',
       location: 'Indiranagar, Bengaluru',
       owner: 'Karthik M.',
-      rating: 4.9,
-      reviews: 12,
-      status: 'Approved',
       image: 'assets/chair.jpg',
       description: 'Sturdy solid oak dining chair with natural finish. Barely used, ideal for study desk or dining corner.',
       createdAt: Date.now() - 3600000 * 2
@@ -101,9 +94,6 @@ const DEFAULT_STATE = {
       condition: 'Good',
       location: 'Jayanagar, Bengaluru',
       owner: 'Meera S.',
-      rating: 5.0,
-      reviews: 19,
-      status: 'Approved',
       image: 'assets/books.jpg',
       description: 'Set of 5 clean hardcover textbooks and classic novels. Free for students or community libraries.',
       createdAt: Date.now() - 3600000 * 5
@@ -117,9 +107,6 @@ const DEFAULT_STATE = {
       condition: 'Good',
       location: 'Koramangala, Bengaluru',
       owner: 'Rohan V.',
-      rating: 4.7,
-      reviews: 8,
-      status: 'Approved',
       image: 'assets/electronics.jpg',
       description: 'Looking to swap these lightly used wireless headphones for a study lamp, guitar, or bookshelf.',
       createdAt: Date.now() - 3600000 * 10
@@ -133,9 +120,6 @@ const DEFAULT_STATE = {
       condition: 'For Recycling',
       location: 'HSR Layout, Bengaluru',
       owner: 'Ananya R.',
-      rating: 4.8,
-      reviews: 5,
-      status: 'Approved',
       image: 'assets/recycle.jpg',
       description: 'Approx. 6 kg of clean glass jars, flattened cardboard boxes, and old copper charging cables.',
       createdAt: Date.now() - 3600000 * 14
@@ -149,9 +133,6 @@ const DEFAULT_STATE = {
       condition: 'Good',
       location: 'Malleshwaram, Bengaluru',
       owner: 'Deepak K.',
-      rating: 4.6,
-      reviews: 6,
-      status: 'Pending',
       image: 'assets/hero.jpg',
       description: 'Warm oak work desk with plenty of surface space. Pickup available this weekend.',
       createdAt: Date.now() - 3600000 * 20
@@ -170,23 +151,44 @@ const DEFAULT_STATE = {
   requests: [
     {
       id: 'REQ-201',
+      direction: 'sent',
       itemId: 2,
       itemTitle: 'Engineering & Literature Hardcover Bundle',
+      requester: 'Ananya R.',
       owner: 'Meera S.',
       type: 'donate',
-      stepIndex: 1,
+      stepIndex: 2,
+      rejected: false,
+      pickupDate: '2026-12-30',
+      pickupPlace: 'Jayanagar 4th Block Metro Gate',
+      ownerMessage: 'Accepted! Please collect on 2026-12-30 at Jayanagar 4th Block Metro Gate.',
       note: 'Requested for neighbourhood study circle',
-      date: 'Today, 2:15 PM',
-      rated: false
+      date: 'Today, 2:15 PM'
+    },
+    {
+      id: 'REQ-202',
+      direction: 'incoming',
+      itemId: 4,
+      itemTitle: 'Sorted Glass Jars, Cardboard & USB Cables',
+      requester: 'Vikram N.',
+      owner: 'Ananya R.',
+      type: 'recycle',
+      stepIndex: 0,
+      rejected: false,
+      pickupDate: '',
+      pickupPlace: '',
+      ownerMessage: '',
+      note: 'Can pick up tomorrow morning',
+      date: 'Just now'
     }
   ],
   chats: [
     {
       id: 'chat-1',
-      person: 'Karthik M.',
-      itemTitle: 'Solid Oak Mid-Century Dining Chair',
+      person: 'Meera S.',
+      itemTitle: 'Engineering & Literature Hardcover Bundle',
       messages: [
-        { sender: 'them', text: 'Hi! Yes, the oak chair is still available for pickup in Indiranagar.' }
+        { sender: 'them', text: 'Accepted! Please collect on 2026-12-30 at Jayanagar 4th Block Metro Gate.' }
       ]
     }
   ]
@@ -194,8 +196,10 @@ const DEFAULT_STATE = {
 
 let state = loadState();
 let activeTypeFilter = 'all';
-let activeCategoryFilter = 'all';
+let activeRequestTab = 'sent';
 let activeChatId = state.chats[0]?.id || null;
+let pendingUploadedImage = '';
+let pendingScheduleReqId = null;
 
 function loadState() {
   try {
@@ -216,7 +220,7 @@ function showToast(msg) {
   toast.textContent = msg;
   toast.classList.remove('hidden');
   clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => toast.classList.add('hidden'), 3000);
+  showToast._timer = setTimeout(() => toast.classList.add('hidden'), 3200);
 }
 
 function applyLanguage() {
@@ -250,7 +254,6 @@ function switchView(viewName) {
   if (viewName === 'requests') renderTracking();
   if (viewName === 'recycle') renderPickups();
   if (viewName === 'listings') renderMyListings();
-  if (viewName === 'admin') renderAdmin();
 }
 
 function updateHeaderUser() {
@@ -259,19 +262,20 @@ function updateHeaderUser() {
   document.getElementById('req-count-badge').textContent = state.requests.length;
 }
 
-// Marketplace Rendering
+// Marketplace Rendering (Price / Free / Exchange / Recycle — NO Ratings)
 function renderListings() {
   const grid = document.getElementById('items-grid');
   const search = document.getElementById('search-input').value.trim().toLowerCase();
+  const category = document.getElementById('category-filter').value;
   const sort = document.getElementById('sort-filter').value;
 
-  let items = state.listings.filter(item => item.status !== 'Removed');
+  let items = [...state.listings];
 
   if (activeTypeFilter !== 'all') {
     items = items.filter(i => i.type === activeTypeFilter);
   }
-  if (activeCategoryFilter !== 'all') {
-    items = items.filter(i => i.category === activeCategoryFilter);
+  if (category !== 'all') {
+    items = items.filter(i => i.category === category);
   }
   if (search) {
     items = items.filter(i =>
@@ -284,7 +288,6 @@ function renderListings() {
 
   if (sort === 'newest') items.sort((a, b) => b.createdAt - a.createdAt);
   if (sort === 'price-low') items.sort((a, b) => a.price - b.price);
-  if (sort === 'rating') items.sort((a, b) => b.rating - a.rating);
 
   document.getElementById('results-count').textContent = `Showing ${items.length} item${items.length === 1 ? '' : 's'}`;
 
@@ -297,7 +300,7 @@ function renderListings() {
 
   grid.innerHTML = items.map(item => {
     const priceLabel = item.type === 'sell' ? `₹${item.price.toLocaleString('en-IN')}`
-      : item.type === 'donate' ? 'Free'
+      : item.type === 'donate' ? 'Free (Donate)'
       : item.type === 'exchange' ? 'Exchange'
       : 'Recycle';
 
@@ -311,13 +314,12 @@ function renderListings() {
           <h3 class="item-title">${item.title}</h3>
           <div class="item-price-row">
             <span class="item-price">${priceLabel}</span>
-            <span class="rating-pill">${item.rating.toFixed(1)} ★</span>
           </div>
           <div class="item-meta">${item.category} · ${item.condition}</div>
           <p class="item-desc-short">${item.description}</p>
           <div class="item-card-footer">
             <span>${item.location}</span>
-            <span>${item.owner}</span>
+            <span>By ${item.owner}</span>
           </div>
         </div>
       </article>
@@ -339,19 +341,19 @@ function openItemModal(id) {
 
   const priceText = item.type === 'sell' ? `₹${item.price.toLocaleString('en-IN')}`
     : item.type === 'donate' ? 'Free (Donation)'
-    : item.type === 'exchange' ? 'Open to Exchange / Swap'
+    : item.type === 'exchange' ? 'Exchange / Swap'
     : 'Recyclable Material';
 
-  let actionLabel = 'Buy / Request Item';
-  if (item.type === 'donate') actionLabel = 'Request Donation';
-  if (item.type === 'exchange') actionLabel = 'Propose Exchange';
-  if (item.type === 'recycle') actionLabel = 'Request for Recycling';
+  let actionLabel = 'Send Buy Request';
+  if (item.type === 'donate') actionLabel = 'Send Donation Request';
+  if (item.type === 'exchange') actionLabel = 'Send Exchange Request';
+  if (item.type === 'recycle') actionLabel = 'Send Recycle Request';
 
   container.innerHTML = `
     <div>
       <img class="item-detail-img" src="${item.image}" alt="${item.title}" />
       <p style="margin-top:0.75rem; font-size:0.86rem; color:var(--text-muted);">
-        Seller: <strong>${item.owner}</strong> · <span class="rating-pill">${item.rating.toFixed(1)} ★</span> (${item.reviews} reviews)
+        Uploaded by <strong>${item.owner}</strong> · ${item.location}
       </p>
     </div>
     <div>
@@ -359,16 +361,14 @@ function openItemModal(id) {
       <h2 style="margin:0 0 0.35rem;">${item.title}</h2>
       <p style="font-size:1.25rem; font-weight:800; color:var(--primary); margin:0 0 0.65rem;">${priceText}</p>
       <p style="font-size:0.86rem; color:var(--text-muted); margin:0 0 0.85rem;">
-        ${item.category} · ${item.condition} · ${item.location}
+        ${item.category} · Condition: ${item.condition}
       </p>
       <p style="margin:0 0 1rem;">${item.description}</p>
 
-      ${item.type === 'exchange' || item.type === 'donate' ? `
-        <div class="form-group">
-          <label for="action-note">${item.type === 'exchange' ? 'What item do you want to exchange for this?' : 'Short note for owner (optional)'}</label>
-          <input type="text" id="action-note" placeholder="${item.type === 'exchange' ? 'e.g., Wooden study table in good condition' : 'e.g., Can pick up this evening'}" />
-        </div>
-      ` : ''}
+      <div class="form-group">
+        <label for="action-note">${item.type === 'exchange' ? 'What item do you want to exchange?' : 'Short note for owner (optional)'}</label>
+        <input type="text" id="action-note" placeholder="${item.type === 'exchange' ? 'e.g., Wooden study table in good condition' : 'e.g., Interested! When can I pick this up?'}" />
+      </div>
 
       <div class="detail-actions">
         <button class="btn btn-accent" id="modal-primary-action">${actionLabel}</button>
@@ -380,23 +380,28 @@ function openItemModal(id) {
   modal.classList.remove('hidden');
 
   document.getElementById('modal-primary-action').onclick = () => {
-    const noteEl = document.getElementById('action-note');
-    const note = noteEl ? noteEl.value.trim() : 'Requested to buy / pick up';
-    state.requests.unshift({
+    const note = document.getElementById('action-note').value.trim();
+    const newReq = {
       id: `REQ-${Math.floor(100 + Math.random() * 900)}`,
+      direction: 'sent',
       itemId: item.id,
       itemTitle: item.title,
+      requester: state.user.name,
       owner: item.owner,
       type: item.type,
       stepIndex: 0,
+      rejected: false,
+      pickupDate: '',
+      pickupPlace: '',
+      ownerMessage: '',
       note: note || 'Interested in this item',
-      date: 'Just now',
-      rated: false
-    });
+      date: 'Just now'
+    };
+    state.requests.unshift(newReq);
     saveState();
     updateHeaderUser();
     modal.classList.add('hidden');
-    showToast('Request placed! Track it in My Requests.');
+    showToast('Request sent! Waiting for owner to Accept or Reject.');
   };
 
   document.getElementById('modal-message-btn').onclick = () => {
@@ -405,16 +410,25 @@ function openItemModal(id) {
   };
 }
 
-// Step-by-Step Request Tracking
+// Two-Way Tracking & Owner Accept/Reject Flow
 function renderTracking() {
+  const sentReqs = state.requests.filter(r => r.direction === 'sent');
+  const incomingReqs = state.requests.filter(r => r.direction === 'incoming');
+
+  document.getElementById('sent-count').textContent = sentReqs.length;
+  document.getElementById('incoming-count').textContent = incomingReqs.length;
+
+  const list = activeRequestTab === 'sent' ? sentReqs : incomingReqs;
   const container = document.getElementById('tracking-list');
-  if (state.requests.length === 0) {
-    container.innerHTML = `<div class="card-panel"><p style="margin:0; color:var(--text-muted);">No requests yet. Browse items on Home and send a request!</p></div>`;
+
+  if (list.length === 0) {
+    container.innerHTML = `<div class="card-panel"><p style="margin:0; color:var(--text-muted);">No ${activeRequestTab} requests yet.</p></div>`;
     return;
   }
 
-  container.innerHTML = state.requests.map(req => {
-    const stepsHtml = TRACKING_STEPS.map((label, idx) => {
+  container.innerHTML = list.map(req => {
+    const statusText = req.rejected ? 'Rejected' : TRACKING_STEPS[req.stepIndex];
+    const stepsHtml = req.rejected ? '' : TRACKING_STEPS.map((label, idx) => {
       const cls = idx < req.stepIndex ? 'done' : idx === req.stepIndex ? 'current' : '';
       return `
         <div class="track-step ${cls}">
@@ -424,58 +438,103 @@ function renderTracking() {
       `;
     }).join('');
 
-    const isDone = req.stepIndex >= TRACKING_STEPS.length - 1;
+    let ownerMsgHtml = '';
+    if (req.ownerMessage && !req.rejected) {
+      ownerMsgHtml = `
+        <div class="owner-msg-banner">
+          <strong>Message from ${req.owner}:</strong> ${req.ownerMessage}
+        </div>
+      `;
+    }
+
+    let actionButtons = '';
+    if (!req.rejected) {
+      if (activeRequestTab === 'incoming' || req.stepIndex === 0) {
+        // Owner can Accept or Reject when stepIndex === 0
+        if (req.stepIndex === 0) {
+          actionButtons += `
+            <button class="btn btn-primary btn-sm" onclick="ownerAccept('${req.id}')">Accept Request</button>
+            <button class="btn btn-danger btn-sm" onclick="ownerReject('${req.id}')">Reject</button>
+          `;
+        }
+      }
+      // Requester sees "Will Take" once Pickup is Scheduled (stepIndex === 2)
+      if (req.stepIndex === 2 && activeRequestTab === 'sent') {
+        actionButtons += `
+          <button class="btn btn-accent btn-sm" onclick="confirmWillTake('${req.id}')">Will Take (Confirm Complete)</button>
+        `;
+      }
+      // Also allow quick demo button on incoming tab when scheduled
+      if (req.stepIndex === 2 && activeRequestTab === 'incoming') {
+        actionButtons += `<span class="status-pill">Waiting for ${req.requester} to click "Will Take"</span>`;
+      }
+    }
 
     return `
       <div class="track-card">
         <div class="track-card-top">
           <div>
-            <span class="track-id">Tracking ID: ${req.id} · ${req.type.toUpperCase()} · ${req.date}</span>
+            <span class="track-id">ID: ${req.id} · ${req.type.toUpperCase()} · ${req.date}</span>
             <h3 style="margin:0.25rem 0 0.2rem;">${req.itemTitle}</h3>
-            <small style="color:var(--text-muted);">Owner: ${req.owner || 'EcoShare Member'} · Note: ${req.note}</small>
+            <small style="color:var(--text-muted);">
+              ${activeRequestTab === 'sent' ? `Owner: ${req.owner}` : `Requested by: ${req.requester}`} · Note: ${req.note}
+            </small>
           </div>
-          <span class="status-pill">${TRACKING_STEPS[req.stepIndex]}</span>
+          <span class="status-pill ${req.rejected ? 'rejected' : ''}">${statusText}</span>
         </div>
 
-        <div class="track-stepper">${stepsHtml}</div>
+        ${stepsHtml ? `<div class="track-stepper">${stepsHtml}</div>` : ''}
+        ${ownerMsgHtml}
 
-        <div class="track-actions">
-          ${!isDone ? `<button class="btn btn-primary btn-sm" onclick="advanceTracking('${req.id}')">Update Next Step →</button>` : ''}
-          ${isDone && !req.rated ? `<button class="btn btn-accent btn-sm" onclick="rateRequest('${req.id}')">★ Rate Experience</button>` : ''}
-          ${req.rated ? `<span class="status-pill">Rated ★ 5.0</span>` : ''}
-        </div>
+        ${actionButtons ? `<div class="track-actions">${actionButtons}</div>` : ''}
       </div>
     `;
   }).join('');
 }
 
-window.advanceTracking = function(reqId) {
-  const req = state.requests.find(r => r.id === reqId);
-  if (!req || req.stepIndex >= TRACKING_STEPS.length - 1) return;
-  req.stepIndex += 1;
-  saveState();
-  renderTracking();
-  showToast(`Tracking updated: ${TRACKING_STEPS[req.stepIndex]}`);
-};
-
-window.rateRequest = function(reqId) {
+// Owner clicks Accept -> Step becomes Accepted by Owner (1), opens Date & Place modal
+window.ownerAccept = function(reqId) {
   const req = state.requests.find(r => r.id === reqId);
   if (!req) return;
-  req.rated = true;
+  req.stepIndex = 1; // Accepted by Owner
   saveState();
   renderTracking();
-  showToast('Thank you for rating!');
+
+  pendingScheduleReqId = reqId;
+  const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+  document.getElementById('sched-date').value = tomorrow;
+  document.getElementById('sched-place').value = '';
+  document.getElementById('schedule-modal').classList.remove('hidden');
+};
+
+window.ownerReject = function(reqId) {
+  const req = state.requests.find(r => r.id === reqId);
+  if (!req) return;
+  req.rejected = true;
+  saveState();
+  renderTracking();
+  showToast('Request rejected.');
+};
+
+// Requester clicks "Will Take" -> Completed!
+window.confirmWillTake = function(reqId) {
+  const req = state.requests.find(r => r.id === reqId);
+  if (!req) return;
+  req.stepIndex = 3; // Completed
+  saveState();
+  renderTracking();
+  showToast('Marked as Completed! Enjoy your item.');
 };
 
 // My Listings
 function renderMyListings() {
-  const myListings = state.listings.filter(i => i.owner === state.user.name && i.status !== 'Removed');
+  const myListings = state.listings.filter(i => i.owner === state.user.name);
   const el = document.getElementById('my-listings-list');
   el.innerHTML = myListings.length ? myListings.map(i => `
     <div class="list-row-card">
       <div>
         <strong>${i.title}</strong>
-        <small>${i.type.toUpperCase()} · ${i.category} · ${i.status}</small>
+        <small>${i.type.toUpperCase()} · ${i.category}</small>
       </div>
       <button class="btn btn-sm btn-danger" onclick="deleteListing(${i.id})">Remove</button>
     </div>
@@ -483,8 +542,7 @@ function renderMyListings() {
 }
 
 window.deleteListing = function(id) {
-  const item = state.listings.find(i => i.id === id);
-  if (item) item.status = 'Removed';
+  state.listings = state.listings.filter(i => i.id !== id);
   saveState();
   renderMyListings();
   renderListings();
@@ -504,48 +562,6 @@ function renderPickups() {
     </div>
   `).join('') : '<p style="color:var(--text-muted);">No pickups scheduled yet.</p>';
 }
-
-// Admin
-function renderAdmin() {
-  const active = state.listings.filter(i => i.status !== 'Removed');
-  const pending = active.filter(i => i.status === 'Pending');
-  document.getElementById('admin-total-listings').textContent = active.length;
-  document.getElementById('admin-pending-count').textContent = pending.length;
-  document.getElementById('admin-pickups-count').textContent = state.pickups.length;
-  document.getElementById('admin-tx-count').textContent = state.requests.length;
-
-  const tbody = document.getElementById('admin-listings-body');
-  tbody.innerHTML = active.map(i => `
-    <tr>
-      <td><strong>${i.title}</strong></td>
-      <td>${i.type.toUpperCase()}</td>
-      <td>${i.owner}</td>
-      <td><span class="status-pill ${i.status === 'Pending' ? 'pending' : ''}">${i.status}</span></td>
-      <td>
-        ${i.status === 'Pending' ? `<button class="btn btn-sm btn-primary" onclick="adminApprove(${i.id})">Approve</button>` : ''}
-        <button class="btn btn-sm btn-danger" onclick="adminRemove(${i.id})">Remove</button>
-      </td>
-    </tr>
-  `).join('');
-}
-
-window.adminApprove = function(id) {
-  const item = state.listings.find(i => i.id === id);
-  if (item) item.status = 'Approved';
-  saveState();
-  renderAdmin();
-  renderListings();
-  showToast('Listing approved.');
-};
-
-window.adminRemove = function(id) {
-  const item = state.listings.find(i => i.id === id);
-  if (item) item.status = 'Removed';
-  saveState();
-  renderAdmin();
-  renderListings();
-  showToast('Listing removed.');
-};
 
 // Chat
 function openChatForItem(item) {
@@ -673,17 +689,49 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('nav-requests-btn').addEventListener('click', () => switchView('requests'));
   document.getElementById('banner-track-btn').addEventListener('click', () => switchView('requests'));
 
-  // Category Strip
-  document.querySelectorAll('#category-strip .cat-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('#category-strip .cat-chip').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      activeCategoryFilter = chip.dataset.cat;
-      renderListings();
-    });
+  // Sent vs Incoming Request Tabs
+  document.getElementById('tab-sent-requests').addEventListener('click', () => {
+    activeRequestTab = 'sent';
+    document.getElementById('tab-sent-requests').classList.add('active');
+    document.getElementById('tab-incoming-requests').classList.remove('active');
+    renderTracking();
+  });
+  document.getElementById('tab-incoming-requests').addEventListener('click', () => {
+    activeRequestTab = 'incoming';
+    document.getElementById('tab-incoming-requests').classList.add('active');
+    document.getElementById('tab-sent-requests').classList.remove('active');
+    renderTracking();
   });
 
-  // Type Pills
+  // Owner Schedule Pickup Form (Date & Place)
+  document.getElementById('close-schedule-modal').addEventListener('click', () => document.getElementById('schedule-modal').classList.add('hidden'));
+  document.getElementById('cancel-schedule-btn').addEventListener('click', () => document.getElementById('schedule-modal').classList.add('hidden'));
+  document.getElementById('schedule-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const req = state.requests.find(r => r.id === pendingScheduleReqId);
+    if (!req) return;
+    const pDate = document.getElementById('sched-date').value;
+    const pPlace = document.getElementById('sched-place').value.trim();
+    req.pickupDate = pDate;
+    req.pickupPlace = pPlace;
+    req.stepIndex = 2; // Pickup Scheduled
+    req.ownerMessage = `Your request is accepted! Please collect on ${pDate} at ${pPlace}.`;
+
+    // Also push into Chat
+    state.chats.unshift({
+      id: `chat-${Date.now()}`,
+      person: req.requester,
+      itemTitle: req.itemTitle,
+      messages: [{ sender: 'me', text: req.ownerMessage }]
+    });
+
+    saveState();
+    document.getElementById('schedule-modal').classList.add('hidden');
+    renderTracking();
+    showToast(`Pickup scheduled for ${pDate} at ${pPlace}!`);
+  });
+
+  // Type Pills, Category Dropdown, Search & Sort
   document.querySelectorAll('.type-pill').forEach(pill => {
     pill.addEventListener('click', () => {
       document.querySelectorAll('.type-pill').forEach(p => p.classList.remove('active'));
@@ -694,6 +742,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('search-input').addEventListener('input', renderListings);
+  document.getElementById('category-filter').addEventListener('change', renderListings);
   document.getElementById('sort-filter').addEventListener('change', renderListings);
 
   // Language Toggle
@@ -712,7 +761,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('menu-my-listings').addEventListener('click', () => switchView('listings'));
   document.getElementById('menu-recycle').addEventListener('click', () => switchView('recycle'));
-  document.getElementById('menu-admin').addEventListener('click', () => switchView('admin'));
 
   // Manage Profile Modal
   document.getElementById('menu-manage-profile').addEventListener('click', () => {
@@ -735,8 +783,12 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast('Profile updated!');
   });
 
-  // Add Item Modal
-  const openPost = () => document.getElementById('post-modal').classList.remove('hidden');
+  // Add Item Modal + Real File Photo Upload
+  const openPost = () => {
+    pendingUploadedImage = '';
+    document.getElementById('post-image-preview').classList.add('hidden');
+    document.getElementById('post-modal').classList.remove('hidden');
+  };
   document.getElementById('post-item-btn').addEventListener('click', openPost);
   document.getElementById('banner-add-btn').addEventListener('click', openPost);
   document.getElementById('listings-add-btn').addEventListener('click', openPost);
@@ -747,22 +799,39 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('post-price-group').style.display = e.target.value === 'sell' ? 'block' : 'none';
   });
 
+  document.getElementById('post-image-file').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      pendingUploadedImage = ev.target.result;
+      const preview = document.getElementById('post-image-preview');
+      preview.src = pendingUploadedImage;
+      preview.classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+  });
+
   document.getElementById('post-item-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const type = document.getElementById('post-type').value;
+    const category = document.getElementById('post-category').value;
+    const fallbackImg = category === 'Furniture' ? 'assets/chair.jpg'
+      : category === 'Electronics' ? 'assets/electronics.jpg'
+      : category === 'Books' ? 'assets/books.jpg'
+      : category === 'Recyclables' ? 'assets/recycle.jpg'
+      : 'assets/hero.jpg';
+
     const newItem = {
       id: Date.now(),
       title: document.getElementById('post-title').value.trim(),
       type,
-      category: document.getElementById('post-category').value,
+      category,
       price: type === 'sell' ? Number(document.getElementById('post-price').value) || 0 : 0,
       condition: document.getElementById('post-condition').value,
       location: document.getElementById('post-location').value.trim(),
       owner: state.user.name,
-      rating: 5.0,
-      reviews: 1,
-      status: 'Approved',
-      image: document.getElementById('post-image-select').value,
+      image: pendingUploadedImage || fallbackImg,
       description: document.getElementById('post-description').value.trim(),
       createdAt: Date.now()
     };
@@ -771,7 +840,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderListings();
     e.target.reset();
     document.getElementById('post-modal').classList.add('hidden');
-    showToast('Item added to EcoShare!');
+    showToast('Item published to EcoShare!');
   });
 
   // Recycle Pickup Form

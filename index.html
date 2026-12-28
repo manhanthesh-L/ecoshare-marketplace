@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EcoShare — Reuse, Sell, Exchange &amp; Donate Marketplace</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f4c3a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E" />
-  <meta name="description" content="EcoShare is an iconic community marketplace to reuse, sell second-hand items, exchange, donate, and recycle." />
+  <meta name="description" content="EcoShare is an iconic community marketplace to reuse, sell second-hand items, exchange, and donate." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -75,7 +75,7 @@
 
   <!-- MAIN APP SHELL -->
   <div id="app-shell">
-    <!-- Flipkart-Inspired Iconic Sticky Header -->
+    <!-- Sticky Header -->
     <header class="site-header" id="site-header">
       <div class="container header-inner">
         <a href="#home" class="brand" id="brand-logo" aria-label="EcoShare Home">
@@ -87,14 +87,14 @@
           </span>
           <span class="brand-stack">
             <span class="brand-name">EcoShare</span>
-            <span class="brand-tag">Reuse · Sell · Exchange</span>
+            <span class="brand-tag">Reuse · Sell · Exchange · Donate</span>
           </span>
         </a>
 
-        <!-- Center Search Bar (Flipkart Style) -->
+        <!-- Center Search Bar -->
         <div class="header-search-wrap">
           <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="search-input" placeholder="Search for chairs, books, electronics, cycles, or location..." aria-label="Search items" />
+          <input type="search" id="search-input" placeholder="Search for chairs, books, electronics, or area..." aria-label="Search items" />
         </div>
 
         <div class="header-actions">
@@ -129,7 +129,6 @@
               <button class="dropdown-item" id="menu-manage-profile" data-i18n="manage_profile">Manage Profile</button>
               <button class="dropdown-item" id="menu-my-listings" data-i18n="my_listings">My Listings</button>
               <button class="dropdown-item" id="menu-recycle" data-i18n="nav_recycle">Recycle Pickup</button>
-              <button class="dropdown-item" id="menu-admin" data-i18n="nav_admin">Admin Panel</button>
               <div class="dropdown-divider"></div>
               <button class="dropdown-item danger" id="menu-logout" data-i18n="logout">Logout</button>
             </div>
@@ -137,64 +136,29 @@
         </div>
       </div>
 
-      <!-- Secondary Navigation / Mode Tabs -->
+      <!-- Secondary Navigation -->
       <div class="sub-header">
         <div class="container sub-header-inner">
           <div class="nav-links-row">
             <button class="sub-nav-btn active" data-view="marketplace" id="nav-marketplace" data-i18n="nav_home">Home</button>
             <button class="sub-nav-btn" data-view="requests" id="nav-requests-tab" data-i18n="my_requests_tracking">My Requests &amp; Tracking</button>
-            <button class="sub-nav-btn" data-view="recycle" id="nav-recycle" data-i18n="nav_recycle">Recycle Pickup</button>
             <button class="sub-nav-btn" data-view="listings" id="nav-listings" data-i18n="my_listings">My Listings</button>
-            <button class="sub-nav-btn" data-view="admin" id="nav-admin" data-i18n="nav_admin">Admin</button>
+            <button class="sub-nav-btn" data-view="recycle" id="nav-recycle" data-i18n="nav_recycle">Recycle Pickup</button>
           </div>
         </div>
       </div>
     </header>
 
     <main>
-      <!-- VIEW 1: HOME / MARKETPLACE (Flipkart-Style Iconic Layout) -->
+      <!-- VIEW 1: HOME / MARKETPLACE -->
       <section class="view-section active" id="view-marketplace">
-        <!-- Category Icon Strip -->
-        <div class="category-strip-wrap">
-          <div class="container category-strip" id="category-strip">
-            <button class="cat-chip active" data-cat="all">
-              <span class="cat-icon">🏷️</span>
-              <span>All Items</span>
-            </button>
-            <button class="cat-chip" data-cat="Furniture">
-              <span class="cat-icon">🪑</span>
-              <span>Furniture</span>
-            </button>
-            <button class="cat-chip" data-cat="Electronics">
-              <span class="cat-icon">🎧</span>
-              <span>Electronics</span>
-            </button>
-            <button class="cat-chip" data-cat="Books">
-              <span class="cat-icon">📚</span>
-              <span>Books</span>
-            </button>
-            <button class="cat-chip" data-cat="Clothing">
-              <span class="cat-icon">👕</span>
-              <span>Clothing</span>
-            </button>
-            <button class="cat-chip" data-cat="Home &amp; Garden">
-              <span class="cat-icon">🪴</span>
-              <span>Home &amp; Garden</span>
-            </button>
-            <button class="cat-chip" data-cat="Recyclables">
-              <span class="cat-icon">♻️</span>
-              <span>Recyclables</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Clean Flipkart-Style Banner (No CO2 / Waste Diverted Numbers) -->
+        <!-- Clean Banner -->
         <div class="container">
           <div class="promo-banner">
             <div class="promo-copy">
               <h1 class="promo-title" data-i18n="hero_title">Smart Second-Hand &amp; Reuse Marketplace</h1>
               <p class="promo-sub" data-i18n="hero_subtitle">
-                Buy affordable pre-loved items, exchange what you don't use, donate to neighbours, or book doorstep recycling.
+                Browse items shared by people nearby — buy at fair prices, exchange, or request free donations.
               </p>
               <div class="promo-actions">
                 <button class="btn btn-accent" id="banner-add-btn" data-i18n="add_item">+ Add Your Item</button>
@@ -207,45 +171,79 @@
           </div>
         </div>
 
-        <!-- Listing Type Filter & Sort Bar -->
+        <!-- Listing Filter & Catalog -->
         <div class="container catalog-section" id="marketplace-catalog">
           <div class="filter-toolbar">
             <div class="type-pills" role="tablist" aria-label="Listing Type Filter">
               <button class="type-pill active" data-type="all" id="filter-all" data-i18n="type_all">All</button>
-              <button class="type-pill" data-type="sell" id="filter-sell" data-i18n="type_sell">Second-Hand Sell</button>
-              <button class="type-pill" data-type="exchange" id="filter-exchange" data-i18n="type_exchange">Exchange / Swap</button>
-              <button class="type-pill" data-type="donate" id="filter-donate" data-i18n="type_donate">Donate (Free)</button>
+              <button class="type-pill" data-type="sell" id="filter-sell" data-i18n="type_sell">Price (Sell)</button>
+              <button class="type-pill" data-type="exchange" id="filter-exchange" data-i18n="type_exchange">Exchange</button>
+              <button class="type-pill" data-type="donate" id="filter-donate" data-i18n="type_donate">Free (Donate)</button>
               <button class="type-pill" data-type="recycle" id="filter-recycle" data-i18n="type_recycle">Recycle</button>
             </div>
 
             <div class="sort-wrap">
-              <span id="results-count" class="results-count">Showing 5 items</span>
+              <select id="category-filter" aria-label="Select Category">
+                <option value="all">Category: All</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Books">Books</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Home &amp; Garden">Home &amp; Garden</option>
+                <option value="Recyclables">Recyclables</option>
+              </select>
+
               <select id="sort-filter" aria-label="Sort items">
                 <option value="newest">Newest First</option>
                 <option value="price-low">Price: Low to High</option>
-                <option value="rating">Top Rated Sellers</option>
               </select>
             </div>
+          </div>
+
+          <div class="results-meta">
+            <span id="results-count" class="results-count">Showing items</span>
           </div>
 
           <div class="items-grid" id="items-grid"></div>
         </div>
       </section>
 
-      <!-- VIEW 2: MY REQUESTS & STEP-BY-STEP TRACKING -->
+      <!-- VIEW 2: MY REQUESTS & TWO-WAY LIVE TRACKING -->
       <section class="view-section" id="view-requests">
         <div class="container section-pad">
           <div class="section-header-split">
             <div>
               <h2 class="section-title" data-i18n="my_requests_tracking">My Requests &amp; Live Tracking</h2>
-              <p class="section-desc">Track every purchase, exchange proposal, donation request, and pickup step-by-step.</p>
+              <p class="section-desc">Track requests you sent, or accept/reject incoming requests as an owner and schedule pickup.</p>
             </div>
           </div>
+
+          <div class="req-tabs">
+            <button class="req-tab active" id="tab-sent-requests">Sent Requests (<span id="sent-count">0</span>)</button>
+            <button class="req-tab" id="tab-incoming-requests">Incoming Requests — Owner (<span id="incoming-count">0</span>)</button>
+          </div>
+
           <div class="tracking-list" id="tracking-list"></div>
         </div>
       </section>
 
-      <!-- VIEW 3: RECYCLE PICKUP -->
+      <!-- VIEW 3: MY LISTINGS -->
+      <section class="view-section" id="view-listings">
+        <div class="container section-pad">
+          <div class="section-header-split">
+            <div>
+              <h2 class="section-title" data-i18n="my_listings">My Posted Items</h2>
+              <p class="section-desc">Manage items you have listed for sale, exchange, donation, or recycling.</p>
+            </div>
+            <button class="btn btn-accent" id="listings-add-btn">+ Add Item</button>
+          </div>
+          <div class="card-panel">
+            <div class="activity-list" id="my-listings-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: RECYCLE PICKUP -->
       <section class="view-section" id="view-recycle">
         <div class="container section-pad">
           <div class="section-header-split">
@@ -292,65 +290,6 @@
           </div>
         </div>
       </section>
-
-      <!-- VIEW 4: MY LISTINGS -->
-      <section class="view-section" id="view-listings">
-        <div class="container section-pad">
-          <div class="section-header-split">
-            <div>
-              <h2 class="section-title" data-i18n="my_listings">My Posted Items</h2>
-              <p class="section-desc">Manage items you have listed for sale, exchange, donation, or recycling.</p>
-            </div>
-            <button class="btn btn-accent" id="listings-add-btn">+ Add Item</button>
-          </div>
-          <div class="card-panel">
-            <div class="activity-list" id="my-listings-list"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 5: ADMIN & MODERATION -->
-      <section class="view-section" id="view-admin">
-        <div class="container section-pad">
-          <h2 class="section-title" data-i18n="admin_title">Admin &amp; Moderation Panel</h2>
-          <div class="admin-stats-row">
-            <div class="stat-box">
-              <span class="stat-box-label">Total Listings</span>
-              <strong class="stat-box-val" id="admin-total-listings">0</strong>
-            </div>
-            <div class="stat-box">
-              <span class="stat-box-label">Pending Approval</span>
-              <strong class="stat-box-val" id="admin-pending-count">0</strong>
-            </div>
-            <div class="stat-box">
-              <span class="stat-box-label">Active Pickups</span>
-              <strong class="stat-box-val" id="admin-pickups-count">0</strong>
-            </div>
-            <div class="stat-box">
-              <span class="stat-box-label">Total Requests</span>
-              <strong class="stat-box-val" id="admin-tx-count">0</strong>
-            </div>
-          </div>
-
-          <div class="card-panel" style="margin-top: 1.5rem;">
-            <h3>Listing Moderation Queue</h3>
-            <div class="admin-table-wrap">
-              <table class="admin-table">
-                <thead>
-                  <tr>
-                    <th>Item</th>
-                    <th>Type</th>
-                    <th>Owner</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-listings-body"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
@@ -369,7 +308,7 @@
     </div>
   </div>
 
-  <!-- MODAL: ADD ITEM -->
+  <!-- MODAL: ADD ITEM WITH PHOTO UPLOAD -->
   <div class="modal-backdrop hidden" id="post-modal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <button class="modal-close" id="close-post-modal" aria-label="Close modal">&times;</button>
@@ -383,9 +322,9 @@
           <div class="form-group">
             <label for="post-type">Listing Type</label>
             <select id="post-type" required>
-              <option value="sell">Second-Hand Sell</option>
-              <option value="exchange">Exchange / Swap</option>
-              <option value="donate">Donate (Free)</option>
+              <option value="sell">Price (Sell)</option>
+              <option value="exchange">Exchange</option>
+              <option value="donate">Free (Donate)</option>
               <option value="recycle">Recycle</option>
             </select>
           </div>
@@ -422,20 +361,45 @@
         </div>
         <div class="form-group">
           <label for="post-description">Description</label>
-          <textarea id="post-description" rows="3" placeholder="Condition, dimensions, or what you'd like in exchange..." required></textarea>
+          <textarea id="post-description" rows="2" placeholder="Condition, details, or what you'd like in exchange..." required></textarea>
         </div>
+
         <div class="form-group">
-          <label for="post-image-select">Item Photo</label>
-          <select id="post-image-select">
-            <option value="assets/chair.jpg">Furniture / Wooden Chair</option>
-            <option value="assets/electronics.jpg">Electronics / Camera &amp; Headphones</option>
-            <option value="assets/books.jpg">Books Stack</option>
-            <option value="assets/recycle.jpg">Recyclables Basket</option>
-          </select>
+          <label for="post-image-file">Upload Item Photo</label>
+          <div class="upload-box">
+            <input type="file" id="post-image-file" accept="image/*" />
+            <img id="post-image-preview" class="upload-preview hidden" alt="Preview" />
+          </div>
         </div>
+
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" id="cancel-post-btn">Cancel</button>
           <button type="submit" class="btn btn-accent">Publish Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: OWNER SCHEDULE PICKUP (Date & Place after Accept) -->
+  <div class="modal-backdrop hidden" id="schedule-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="close-schedule-modal" aria-label="Close modal">&times;</button>
+      <h2>Accept Request &amp; Schedule Pickup</h2>
+      <p style="margin:0 0 1rem; color:var(--text-muted); font-size:0.9rem;">
+        Enter the pickup date and place. The requester will receive a message to confirm with "Will Take".
+      </p>
+      <form id="schedule-form">
+        <div class="form-group">
+          <label for="sched-date">Pickup Date</label>
+          <input type="date" id="sched-date" required />
+        </div>
+        <div class="form-group">
+          <label for="sched-place">Pickup Place / Address</label>
+          <input type="text" id="sched-place" placeholder="e.g., Near Indiranagar Metro Gate 2" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-schedule-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm &amp; Schedule Pickup</button>
         </div>
       </form>
     </div>
