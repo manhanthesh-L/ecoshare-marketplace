@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoShare — Smart Reuse, Recycle &amp; Donation Marketplace</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b4d3e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E" />
+  <meta name="description" content="EcoShare is a community marketplace to sell, donate, exchange, and recycle unused items, reducing waste and promoting sustainable living." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#marketplace" class="brand" id="brand-logo" aria-label="EcoShare Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="brand-name">EcoShare</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button class="nav-tab active" data-view="marketplace" id="nav-marketplace" data-i18n="nav_marketplace">Marketplace</button>
+        <button class="nav-tab" data-view="recycle" id="nav-recycle" data-i18n="nav_recycle">Recycle Pickup</button>
+        <button class="nav-tab" data-view="activity" id="nav-activity" data-i18n="nav_activity">My Activity</button>
+        <button class="nav-tab" data-view="admin" id="nav-admin" data-i18n="nav_admin">Admin</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn lang-toggle" id="lang-toggle-btn" title="Switch Language (English / ಕನ್ನಡ)">
+          <span id="lang-label">ಕನ್ನಡ</span>
+        </button>
+
+        <div class="dropdown-wrap">
+          <button class="icon-btn" id="notif-btn" aria-label="Notifications" title="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+            <span class="badge-dot" id="notif-badge">2</span>
+          </button>
+          <div class="dropdown-panel hidden" id="notif-panel">
+            <div class="dropdown-header">
+              <span data-i18n="notifications">Notifications</span>
+              <button class="text-link" id="mark-read-btn" data-i18n="mark_read">Mark all read</button>
+            </div>
+            <ul class="notif-list" id="notif-list"></ul>
+          </div>
+        </div>
+
+        <button class="icon-btn" id="messages-btn" aria-label="Messages" title="Messages">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span class="badge-dot" id="msg-badge">1</span>
+        </button>
+
+        <button class="btn btn-primary btn-sm" id="post-item-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span data-i18n="post_item">Post Item</span>
+        </button>
+
+        <button class="user-chip" id="user-profile-btn" title="Account &amp; Profile">
+          <span class="avatar-circle" id="user-avatar">A</span>
+          <span class="user-name-label" id="user-name-label">Ananya R.</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: MARKETPLACE -->
+    <section class="view-section active" id="view-marketplace">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title" data-i18n="hero_title">Give unused items a second life in your community.</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              Sell pre-loved goods, donate to neighbours in need, swap what you don’t use, or schedule doorstep recycling—all in one sustainable marketplace.
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn btn-primary" id="hero-explore-btn" data-i18n="explore_items">Explore Items</button>
+              <button class="btn btn-secondary" id="hero-recycle-btn" data-i18n="schedule_pickup">Schedule Recycling</button>
+            </div>
+            <div class="impact-strip" aria-label="Community Environmental Impact">
+              <div class="impact-item">
+                <span class="impact-value" id="stat-reused">1,248</span>
+                <span class="impact-label" data-i18n="stat_reused">Items Reused</span>
+              </div>
+              <div class="impact-divider"></div>
+              <div class="impact-item">
+                <span class="impact-value" id="stat-waste">3,420 kg</span>
+                <span class="impact-label" data-i18n="stat_waste">Waste Diverted</span>
+              </div>
+              <div class="impact-divider"></div>
+              <div class="impact-item">
+                <span class="impact-value" id="stat-co2">8.6 t</span>
+                <span class="impact-label" data-i18n="stat_co2">CO₂ Saved</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="assets/hero.jpg" alt="Sunlit sustainable home with vintage bicycle, books, and indoor plants" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Filter Bar -->
+      <section class="filter-bar-section" id="marketplace-catalog">
+        <div class="container">
+          <div class="filter-toolbar">
+            <div class="type-pills" role="tablist" aria-label="Listing Type Filter">
+              <button class="type-pill active" data-type="all" id="filter-all" data-i18n="type_all">All</button>
+              <button class="type-pill" data-type="sell" id="filter-sell" data-i18n="type_sell">Sell / Buy</button>
+              <button class="type-pill" data-type="donate" id="filter-donate" data-i18n="type_donate">Donate (Free)</button>
+              <button class="type-pill" data-type="exchange" id="filter-exchange" data-i18n="type_exchange">Exchange</button>
+              <button class="type-pill" data-type="recycle" id="filter-recycle" data-i18n="type_recycle">Recycle</button>
+            </div>
+
+            <div class="search-controls">
+              <div class="search-input-wrap">
+                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="search-input" placeholder="Search furniture, books, electronics, location..." aria-label="Search items" />
+              </div>
+
+              <select id="category-filter" aria-label="Filter by category">
+                <option value="all" data-i18n="cat_all">All Categories</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Books">Books &amp; Study</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Home &amp; Garden">Home &amp; Garden</option>
+                <option value="Recyclables">Recyclables / E-Waste</option>
+              </select>
+
+              <select id="sort-filter" aria-label="Sort items">
+                <option value="newest">Newest First</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="rating">Top Rated Sellers</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Results Count -->
+          <div class="results-meta">
+            <p id="results-count">Showing 6 items</p>
+          </div>
+
+          <!-- Items Grid -->
+          <div class="items-grid" id="items-grid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: RECYCLE PICKUP -->
+    <section class="view-section" id="view-recycle">
+      <div class="container section-pad">
+        <div class="section-header-split">
+          <div>
+            <h2 class="section-title" data-i18n="recycle_title">Schedule Doorstep Recycling Pickup</h2>
+            <p class="section-desc" data-i18n="recycle_desc">
+              Have damaged electronics, old newspapers, glass, or scrap metal? Schedule a verified collector pickup and earn Eco-Points.
+            </p>
+          </div>
+          <div class="eco-score-banner">
+            <span class="eco-score-label" data-i18n="your_eco_points">Your Eco-Points</span>
+            <strong class="eco-score-value" id="recycle-eco-points">240 pts</strong>
+          </div>
+        </div>
+
+        <div class="recycle-layout">
+          <form class="card-panel recycle-form" id="recycle-form">
+            <h3 data-i18n="book_pickup">Book a Pickup</h3>
+
+            <div class="form-group">
+              <label for="recycle-material" data-i18n="material_type">Material Type</label>
+              <select id="recycle-material" required>
+                <option value="E-Waste (Cables, Old Phones, Chargers)">E-Waste (Cables, Old Phones, Chargers)</option>
+                <option value="Paper &amp; Cardboard">Paper &amp; Cardboard</option>
+                <option value="Plastic Bottles &amp; Containers">Plastic Bottles &amp; Containers</option>
+                <option value="Glass Jars &amp; Bottles">Glass Jars &amp; Bottles</option>
+                <option value="Scrap Metal &amp; Appliances">Scrap Metal &amp; Appliances</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="recycle-weight" data-i18n="est_weight">Estimated Weight (kg)</label>
+                <input type="number" id="recycle-weight" min="1" max="500" value="5" required />
+              </div>
+              <div class="form-group">
+                <label for="recycle-date" data-i18n="pickup_date">Preferred Date</label>
+                <input type="date" id="recycle-date" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="recycle-address" data-i18n="pickup_address">Pickup Address</label>
+              <input type="text" id="recycle-address" placeholder="e.g., 14th Cross, Indiranagar, Bengaluru" required />
+            </div>
+
+            <div class="form-group">
+              <label for="recycle-notes" data-i18n="pickup_notes">Notes for Collector (Optional)</label>
+              <textarea id="recycle-notes" rows="2" placeholder="Gate code, landmark, or sorting details..."></textarea>
+            </div>
+
+            <div class="form-footer-info">
+              <span>Estimated reward: <strong id="estimated-pts">+50 Eco-Points</strong></span>
+              <button type="submit" class="btn btn-primary" data-i18n="confirm_pickup">Confirm Pickup</button>
+            </div>
+          </form>
+
+          <div class="card-panel">
+            <h3 data-i18n="scheduled_pickups">Your Scheduled Pickups</h3>
+            <div class="pickup-list" id="pickup-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MY ACTIVITY & ECO-IMPACT -->
+    <section class="view-section" id="view-activity">
+      <div class="container section-pad">
+        <div class="section-header-split">
+          <div>
+            <h2 class="section-title" data-i18n="activity_title">My Activity &amp; Eco-Impact</h2>
+            <p class="section-desc" data-i18n="activity_desc">Manage your posted items, track donation/exchange requests, and view your sustainability badge.</p>
+          </div>
+          <div class="eco-badge-card">
+            <span class="badge-tier" id="user-badge-tier">Eco Champion</span>
+            <span class="badge-pts" id="activity-eco-points">240 Eco-Points</span>
+          </div>
+        </div>
+
+        <div class="activity-grid">
+          <div class="card-panel">
+            <div class="panel-head">
+              <h3 data-i18n="my_listings">My Listings</h3>
+              <button class="btn btn-sm btn-secondary" id="activity-post-btn">+ New Listing</button>
+            </div>
+            <div class="activity-list" id="my-listings-list"></div>
+          </div>
+
+          <div class="card-panel">
+            <div class="panel-head">
+              <h3 data-i18n="my_requests">Requests &amp; Transactions</h3>
+            </div>
+            <div class="activity-list" id="my-requests-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ADMIN & MODERATION -->
+    <section class="view-section" id="view-admin">
+      <div class="container section-pad">
+        <div class="section-header-split">
+          <div>
+            <h2 class="section-title" data-i18n="admin_title">Admin &amp; Moderation Panel</h2>
+            <p class="section-desc" data-i18n="admin_desc">Review marketplace listings, verify recycling pickups, and monitor platform health.</p>
+          </div>
+        </div>
+
+        <div class="admin-stats-row">
+          <div class="stat-box">
+            <span class="stat-box-label">Total Listings</span>
+            <strong class="stat-box-val" id="admin-total-listings">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-label">Pending Approval</span>
+            <strong class="stat-box-val" id="admin-pending-count">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-label">Active Pickups</span>
+            <strong class="stat-box-val" id="admin-pickups-count">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-label">Total Transactions</span>
+            <strong class="stat-box-val" id="admin-tx-count">0</strong>
+          </div>
+        </div>
+
+        <div class="card-panel" style="margin-top: 1.5rem;">
+          <h3>Listing Moderation Queue</h3>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Type</th>
+                  <th>Owner</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-listings-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: ITEM DETAIL & ACTION (BUY / DONATE / EXCHANGE / REVIEW) -->
+  <div class="modal-backdrop hidden" id="item-modal" role="dialog" aria-modal="true" aria-labelledby="modal-item-title">
+    <div class="modal-card modal-lg">
+      <button class="modal-close" id="close-item-modal" aria-label="Close modal">&times;</button>
+      <div class="item-detail-grid" id="item-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: POST NEW ITEM -->
+  <div class="modal-backdrop hidden" id="post-modal" role="dialog" aria-modal="true" aria-labelledby="post-modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="close-post-modal" aria-label="Close modal">&times;</button>
+      <h2 id="post-modal-title" data-i18n="post_new_item">Post an Item to EcoShare</h2>
+      <form id="post-item-form" class="modal-form">
+        <div class="form-group">
+          <label for="post-title">Item Title</label>
+          <input type="text" id="post-title" placeholder="e.g., Solid Teak Study Desk" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="post-type">Listing Type</label>
+            <select id="post-type" required>
+              <option value="sell">Sell</option>
+              <option value="donate">Donate (Free)</option>
+              <option value="exchange">Exchange / Swap</option>
+              <option value="recycle">Recycle</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="post-category">Category</label>
+            <select id="post-category" required>
+              <option value="Furniture">Furniture</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Books">Books &amp; Study</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Home &amp; Garden">Home &amp; Garden</option>
+              <option value="Recyclables">Recyclables / E-Waste</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" id="post-price-group">
+            <label for="post-price">Price (₹)</label>
+            <input type="number" id="post-price" min="0" value="500" />
+          </div>
+          <div class="form-group">
+            <label for="post-condition">Condition</label>
+            <select id="post-condition" required>
+              <option value="Like New">Like New</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+              <option value="For Recycling">For Recycling</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="post-location">Location / Neighbourhood</label>
+          <input type="text" id="post-location" placeholder="e.g., Jayanagar, Bengaluru" required />
+        </div>
+
+        <div class="form-group">
+          <label for="post-description">Description</label>
+          <textarea id="post-description" rows="3" placeholder="Describe item condition, dimensions, or what you'd like to swap for..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="post-image-select">Item Photo</label>
+          <select id="post-image-select">
+            <option value="assets/chair.jpg">Furniture / Wooden Chair Photo</option>
+            <option value="assets/electronics.jpg">Electronics / Camera &amp; Headphones Photo</option>
+            <option value="assets/books.jpg">Books &amp; Study Stack Photo</option>
+            <option value="assets/recycle.jpg">Recyclables Basket Photo</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-post-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: USER PROFILE / AUTH -->
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="close-auth-modal" aria-label="Close modal">&times;</button>
+      <h2 id="auth-modal-title">User Account &amp; Profile</h2>
+      <form id="auth-form" class="modal-form">
+        <div class="form-group">
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" required />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Email Address</label>
+          <input type="email" id="auth-email" required />
+        </div>
+        <div class="form-group">
+          <label for="auth-city">City / Neighbourhood</label>
+          <input type="text" id="auth-city" required />
+        </div>
+        <div class="form-group">
+          <label for="auth-role">Account Role</label>
+          <select id="auth-role">
+            <option value="Individual">Individual Member</option>
+            <option value="NGO Partner">Verified NGO / Community Group</option>
+            <option value="Certified Recycler">Certified Recycler</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MESSAGES / CHAT -->
+  <div class="modal-backdrop hidden" id="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chat-modal-title">
+    <div class="modal-card modal-chat">
+      <button class="modal-close" id="close-chat-modal" aria-label="Close modal">&times;</button>
+      <h2 id="chat-modal-title">Messages</h2>
+      <div class="chat-layout">
+        <div class="chat-threads" id="chat-threads"></div>
+        <div class="chat-window">
+          <div class="chat-messages" id="chat-messages"></div>
+          <form class="chat-input-form" id="chat-form">
+            <input type="text" id="chat-input" placeholder="Write a message..." required />
+            <button type="submit" class="btn btn-primary btn-sm">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>EcoShare</strong> — Smart Reuse, Recycle &amp; Donation Marketplace
+      </div>
+      <div class="footer-note">Built for sustainable communities. Reduce waste, reuse more.</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
