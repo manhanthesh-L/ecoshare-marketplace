@@ -1,83 +1,79 @@
-// EcoShare — Smart Reuse, Recycle & Donation Marketplace
-const STORAGE_KEY = 'ecoshare_state_v1';
+// EcoShare — Flipkart-Inspired Reuse, Sell, Exchange & Donate Marketplace
+const STORAGE_KEY = 'ecoshare_state_v2';
 
 const I18N = {
   en: {
-    nav_marketplace: 'Marketplace',
+    login_heading: 'Buy, Sell, Exchange & Reuse Smarter.',
+    login_sub: 'Connect with people nearby to give second-hand items a new home, swap what you don’t need, or donate freely.',
+    login_tab: 'Login',
+    register_tab: 'Create Account',
+    login_btn: 'Login to EcoShare',
+    nav_home: 'Home',
+    add_item: 'Add Item',
+    my_requests: 'My Requests',
+    my_requests_tracking: 'My Requests & Live Tracking',
+    manage_profile: 'Manage Profile',
+    my_listings: 'My Listings',
     nav_recycle: 'Recycle Pickup',
-    nav_activity: 'My Activity',
     nav_admin: 'Admin',
-    notifications: 'Notifications',
-    mark_read: 'Mark all read',
-    post_item: 'Post Item',
-    hero_title: 'Give unused items a second life in your community.',
-    hero_subtitle: 'Sell pre-loved goods, donate to neighbours in need, swap what you don’t use, or schedule doorstep recycling—all in one sustainable marketplace.',
-    explore_items: 'Explore Items',
-    schedule_pickup: 'Schedule Recycling',
-    stat_reused: 'Items Reused',
-    stat_waste: 'Waste Diverted',
-    stat_co2: 'CO₂ Saved',
+    logout: 'Logout',
+    hero_title: 'Smart Second-Hand & Reuse Marketplace',
+    hero_subtitle: 'Buy affordable pre-loved items, exchange what you don’t use, donate to neighbours, or book doorstep recycling.',
+    track_requests: 'Track My Requests',
     type_all: 'All',
-    type_sell: 'Sell / Buy',
+    type_sell: 'Second-Hand Sell',
+    type_exchange: 'Exchange / Swap',
     type_donate: 'Donate (Free)',
-    type_exchange: 'Exchange',
     type_recycle: 'Recycle',
     recycle_title: 'Schedule Doorstep Recycling Pickup',
-    recycle_desc: 'Have damaged electronics, old newspapers, glass, or scrap metal? Schedule a verified collector pickup and earn Eco-Points.',
-    your_eco_points: 'Your Eco-Points',
+    recycle_desc: 'Book a verified collector for e-waste, paper, glass, or scrap metal.',
     book_pickup: 'Book a Pickup',
     confirm_pickup: 'Confirm Pickup',
-    scheduled_pickups: 'Your Scheduled Pickups',
-    activity_title: 'My Activity & Eco-Impact',
-    activity_desc: 'Manage your posted items, track donation/exchange requests, and view your sustainability badge.',
-    my_listings: 'My Listings',
-    my_requests: 'Requests & Transactions',
-    admin_title: 'Admin & Moderation Panel',
-    admin_desc: 'Review marketplace listings, verify recycling pickups, and monitor platform health.'
+    scheduled_pickups: 'Scheduled Pickups',
+    admin_title: 'Admin & Moderation Panel'
   },
   kn: {
-    nav_marketplace: 'ಮಾರುಕಟ್ಟೆ',
+    login_heading: 'ಬಳಸಿದ ವಸ್ತುಗಳನ್ನು ಖರೀದಿಸಿ, ಮಾರಾಟ ಮಾಡಿ ಮತ್ತು ವಿನಿಮಯ ಮಾಡಿ.',
+    login_sub: 'ಸಮೀಪದ ಜನರೊಂದಿಗೆ ಸೇರಿ ಹಳೆಯ ವಸ್ತುಗಳಿಗೆ ಹೊಸ ಜೀವ ನೀಡಿ, ವಿನಿಮಯ ಮಾಡಿಕೊಳ್ಳಿ ಅಥವಾ ಉಚಿತವಾಗಿ ದಾನ ಮಾಡಿ.',
+    login_tab: 'ಲಾಗಿನ್',
+    register_tab: 'ಹೊಸ ಖಾತೆ',
+    login_btn: 'EcoShare ಗೆ ಲಾಗಿನ್ ಆಗಿ',
+    nav_home: 'ಹೋಮ್',
+    add_item: 'ವಸ್ತು ಸೇರಿಸಿ',
+    my_requests: 'ನನ್ನ ವಿನಂತಿಗಳು',
+    my_requests_tracking: 'ನನ್ನ ವಿನಂತಿಗಳು ಮತ್ತು ಟ್ರ್ಯಾಕಿಂಗ್',
+    manage_profile: 'ಪ್ರೊಫೈಲ್ ನಿರ್ವಹಿಸಿ',
+    my_listings: 'ನನ್ನ ಲಿಸ್ಟಿಂಗ್‌ಗಳು',
     nav_recycle: 'ರೀಸೈಕಲ್ ಪಿಕಪ್',
-    nav_activity: 'ನನ್ನ ಚಟುವಟಿಕೆ',
     nav_admin: 'ಅಡ್ಮಿನ್',
-    notifications: 'ಅಧಿಸೂಚನೆಗಳು',
-    mark_read: 'ಎಲ್ಲವನ್ನೂ ಓದಿದೆ',
-    post_item: 'ವಸ್ತು ಪೋಸ್ಟ್ ಮಾಡಿ',
-    hero_title: 'ಬಳಕೆಯಲ್ಲಿಲ್ಲದ ವಸ್ತುಗಳಿಗೆ ನಿಮ್ಮ ಸಮುದಾಯದಲ್ಲಿ ಹೊಸ ಜೀವ ನೀಡಿ.',
-    hero_subtitle: 'ಬಳಸಿದ ವಸ್ತುಗಳನ್ನು ಮಾರಾಟ ಮಾಡಿ, ಅಗತ್ಯವಿರುವವರಿಗೆ ದಾನ ಮಾಡಿ, ವಿನಿಮಯ ಮಾಡಿಕೊಳ್ಳಿ ಅಥವಾ ಮನೆ ಬಾಗಿಲಿನ ರೀಸೈಕ್ಲಿಂಗ್ ನಿಗದಿಪಡಿಸಿ.',
-    explore_items: 'ವಸ್ತುಗಳನ್ನು ನೋಡಿ',
-    schedule_pickup: 'ರೀಸೈಕಲ್ ನಿಗದಿಪಡಿಸಿ',
-    stat_reused: 'ಮರುಬಳಕೆ ವಸ್ತುಗಳು',
-    stat_waste: 'ತ್ಯಾಜ್ಯ ಕಡಿತ',
-    stat_co2: 'CO₂ ಉಳಿತಾಯ',
+    logout: 'ಲಾಗೌಟ್',
+    hero_title: 'ಸ್ಮಾರ್ಟ್ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಮತ್ತು ಮರುಬಳಕೆ ಮಾರುಕಟ್ಟೆ',
+    hero_subtitle: 'ಕೈಗೆಟುಕುವ ದರದಲ್ಲಿ ಬಳಸಿದ ವಸ್ತುಗಳನ್ನು ಖರೀದಿಸಿ, ಮಾರಾಟ ಮಾಡಿ, ವಿನಿಮಯ ಮಾಡಿಕೊಳ್ಳಿ ಅಥವಾ ದಾನ ಮಾಡಿ.',
+    track_requests: 'ವಿನಂತಿಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ',
     type_all: 'ಎಲ್ಲಾ',
-    type_sell: 'ಮಾರಾಟ / ಖರೀದಿ',
+    type_sell: 'ಮಾರಾಟ (Second-Hand)',
+    type_exchange: 'ವಿನಿಮಯ (Exchange)',
     type_donate: 'ದಾನ (ಉಚಿತ)',
-    type_exchange: 'ವಿನಿಮಯ',
     type_recycle: 'ರೀಸೈಕಲ್',
     recycle_title: 'ಮನೆ ಬಾಗಿಲಿಗೆ ರೀಸೈಕಲ್ ಪಿಕಪ್ ನಿಗದಿಪಡಿಸಿ',
-    recycle_desc: 'ಹಳೆಯ ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್, ಪೇಪರ್, ಗಾಜು ಅಥವಾ ಸ್ಕ್ರ್ಯಾಪ್ ಇದೆಯೇ? ಅಧಿಕೃತ ಸಂಗ್ರಹಕಾರರನ್ನು ಬುಕ್ ಮಾಡಿ ಮತ್ತು ಇಕೋ-ಪಾಯಿಂಟ್ಸ್ ಗಳಿಸಿ.',
-    your_eco_points: 'ನಿಮ್ಮ ಇಕೋ-ಪಾಯಿಂಟ್ಸ್',
+    recycle_desc: 'ಇ-ತ್ಯಾಜ್ಯ, ಪೇಪರ್, ಗಾಜು ಅಥವಾ ಸ್ಕ್ರ್ಯಾಪ್ ಸಂಗ್ರಹಿಸಲು ಬುಕ್ ಮಾಡಿ.',
     book_pickup: 'ಪಿಕಪ್ ಬುಕ್ ಮಾಡಿ',
     confirm_pickup: 'ಪಿಕಪ್ ದೃಢೀಕರಿಸಿ',
-    scheduled_pickups: 'ನಿಮ್ಮ ನಿಗದಿತ ಪಿಕಪ್‌ಗಳು',
-    activity_title: 'ನನ್ನ ಚಟುವಟಿಕೆ ಮತ್ತು ಪರಿಸರ ಪ್ರಭಾವ',
-    activity_desc: 'ನಿಮ್ಮ ಪೋಸ್ಟ್‌ಗಳು, ದಾನ/ವಿನಿಮಯ ವಿನಂತಿಗಳು ಮತ್ತು ಪರಿಸರ ಬ್ಯಾಡ್ಜ್ ಅನ್ನು ಇಲ್ಲಿ ನೋಡಿ.',
-    my_listings: 'ನನ್ನ ಲಿಸ್ಟಿಂಗ್‌ಗಳು',
-    my_requests: 'ವಿನಂತಿಗಳು ಮತ್ತು ವಹಿವಾಟುಗಳು',
-    admin_title: 'ಅಡ್ಮಿನ್ ಮತ್ತು ನಿಯಂತ್ರಣ ಫಲಕ',
-    admin_desc: 'ಮಾರುಕಟ್ಟೆ ಪೋಸ್ಟ್‌ಗಳು, ರೀಸೈಕಲ್ ಪಿಕಪ್‌ಗಳು ಮತ್ತು ವೇದಿಕೆಯ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.'
+    scheduled_pickups: 'ನಿಗದಿತ ಪಿಕಪ್‌ಗಳು',
+    admin_title: 'ಅಡ್ಮಿನ್ ಫಲಕ'
   }
 };
 
+const TRACKING_STEPS = ['Requested', 'Accepted by Owner', 'Pickup Scheduled', 'Completed'];
+
 const DEFAULT_STATE = {
+  loggedIn: false,
   lang: 'en',
   user: {
     name: 'Ananya R.',
     email: 'ananya@ecoshare.in',
-    city: 'Indiranagar, Bengaluru',
-    role: 'Individual',
-    ecoPoints: 240
+    phone: '+91 98765 43210',
+    city: 'Indiranagar, Bengaluru'
   },
   listings: [
     {
@@ -109,7 +105,7 @@ const DEFAULT_STATE = {
       reviews: 19,
       status: 'Approved',
       image: 'assets/books.jpg',
-      description: 'Set of 5 clean hardcover textbooks and classic novels. Free for students, community libraries, or NGOs.',
+      description: 'Set of 5 clean hardcover textbooks and classic novels. Free for students or community libraries.',
       createdAt: Date.now() - 3600000 * 5
     },
     {
@@ -125,7 +121,7 @@ const DEFAULT_STATE = {
       reviews: 8,
       status: 'Approved',
       image: 'assets/electronics.jpg',
-      description: 'Looking to swap these lightly used wireless headphones for an indoor plant stand, acoustic guitar, or study lamp.',
+      description: 'Looking to swap these lightly used wireless headphones for a study lamp, guitar, or bookshelf.',
       createdAt: Date.now() - 3600000 * 10
     },
     {
@@ -141,7 +137,7 @@ const DEFAULT_STATE = {
       reviews: 5,
       status: 'Approved',
       image: 'assets/recycle.jpg',
-      description: 'Approx. 6 kg of clean glass jars, flattened cardboard boxes, and old copper charging cables ready for pickup.',
+      description: 'Approx. 6 kg of clean glass jars, flattened cardboard boxes, and old copper charging cables.',
       createdAt: Date.now() - 3600000 * 14
     },
     {
@@ -168,8 +164,7 @@ const DEFAULT_STATE = {
       weight: 8,
       date: '2026-12-30',
       address: '12th Main, Indiranagar, Bengaluru',
-      status: 'Scheduled',
-      points: 80
+      status: 'Pickup Scheduled'
     }
   ],
   requests: [
@@ -177,15 +172,13 @@ const DEFAULT_STATE = {
       id: 'REQ-201',
       itemId: 2,
       itemTitle: 'Engineering & Literature Hardcover Bundle',
+      owner: 'Meera S.',
       type: 'donate',
-      status: 'Approved',
-      note: 'Requested for neighbourhood reading circle',
+      stepIndex: 1,
+      note: 'Requested for neighbourhood study circle',
+      date: 'Today, 2:15 PM',
       rated: false
     }
-  ],
-  notifications: [
-    { id: 1, text: 'Welcome to EcoShare! You earned +50 Eco-Points for joining.', time: 'Just now', unread: true },
-    { id: 2, text: 'Your Paper & Cardboard pickup (PK-101) is confirmed for Dec 30.', time: '2h ago', unread: true }
   ],
   chats: [
     {
@@ -201,6 +194,7 @@ const DEFAULT_STATE = {
 
 let state = loadState();
 let activeTypeFilter = 'all';
+let activeCategoryFilter = 'all';
 let activeChatId = state.chats[0]?.id || null;
 
 function loadState() {
@@ -222,10 +216,9 @@ function showToast(msg) {
   toast.textContent = msg;
   toast.classList.remove('hidden');
   clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => toast.classList.add('hidden'), 3200);
+  showToast._timer = setTimeout(() => toast.classList.add('hidden'), 3000);
 }
 
-// Language Translation
 function applyLanguage() {
   const dict = I18N[state.lang] || I18N.en;
   document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -235,24 +228,41 @@ function applyLanguage() {
   document.getElementById('lang-label').textContent = state.lang === 'en' ? 'ಕನ್ನಡ' : 'English';
 }
 
-// Navigation
+function renderAuthVisibility() {
+  const authScreen = document.getElementById('auth-screen');
+  const appShell = document.getElementById('app-shell');
+  if (state.loggedIn) {
+    authScreen.classList.add('hidden');
+    appShell.classList.remove('hidden');
+  } else {
+    authScreen.classList.remove('hidden');
+    appShell.classList.add('hidden');
+  }
+}
+
 function switchView(viewName) {
-  document.querySelectorAll('.nav-tab').forEach(btn => {
+  document.querySelectorAll('.sub-nav-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.view === viewName);
   });
   document.querySelectorAll('.view-section').forEach(sec => {
     sec.classList.toggle('active', sec.id === `view-${viewName}`);
   });
+  if (viewName === 'requests') renderTracking();
   if (viewName === 'recycle') renderPickups();
-  if (viewName === 'activity') renderActivity();
+  if (viewName === 'listings') renderMyListings();
   if (viewName === 'admin') renderAdmin();
+}
+
+function updateHeaderUser() {
+  document.getElementById('user-name-label').textContent = state.user.name;
+  document.getElementById('user-avatar').textContent = state.user.name.charAt(0).toUpperCase();
+  document.getElementById('req-count-badge').textContent = state.requests.length;
 }
 
 // Marketplace Rendering
 function renderListings() {
   const grid = document.getElementById('items-grid');
   const search = document.getElementById('search-input').value.trim().toLowerCase();
-  const category = document.getElementById('category-filter').value;
   const sort = document.getElementById('sort-filter').value;
 
   let items = state.listings.filter(item => item.status !== 'Removed');
@@ -260,8 +270,8 @@ function renderListings() {
   if (activeTypeFilter !== 'all') {
     items = items.filter(i => i.type === activeTypeFilter);
   }
-  if (category !== 'all') {
-    items = items.filter(i => i.category === category);
+  if (activeCategoryFilter !== 'all') {
+    items = items.filter(i => i.category === activeCategoryFilter);
   }
   if (search) {
     items = items.filter(i =>
@@ -280,16 +290,16 @@ function renderListings() {
 
   if (items.length === 0) {
     grid.innerHTML = `<div class="card-panel" style="grid-column: 1 / -1; text-align:center;">
-      <p style="margin:0; color:var(--text-muted);">No items match your current filters. Try clearing your search or post a new item!</p>
+      <p style="margin:0; color:var(--text-muted);">No items match your search or filter.</p>
     </div>`;
     return;
   }
 
   grid.innerHTML = items.map(item => {
     const priceLabel = item.type === 'sell' ? `₹${item.price.toLocaleString('en-IN')}`
-      : item.type === 'donate' ? 'Free Donation'
-      : item.type === 'exchange' ? 'Open to Swap'
-      : 'For Recycling';
+      : item.type === 'donate' ? 'Free'
+      : item.type === 'exchange' ? 'Exchange'
+      : 'Recycle';
 
     return `
       <article class="item-card" data-id="${item.id}" tabindex="0">
@@ -298,15 +308,16 @@ function renderListings() {
           <span class="type-tag ${item.type}">${item.type}</span>
         </div>
         <div class="item-card-body">
-          <div class="item-card-top">
-            <h3 class="item-title">${item.title}</h3>
+          <h3 class="item-title">${item.title}</h3>
+          <div class="item-price-row">
             <span class="item-price">${priceLabel}</span>
+            <span class="rating-pill">${item.rating.toFixed(1)} ★</span>
           </div>
-          <div class="item-meta">${item.category} · ${item.condition} · ${item.location}</div>
+          <div class="item-meta">${item.category} · ${item.condition}</div>
           <p class="item-desc-short">${item.description}</p>
           <div class="item-card-footer">
-            <span>By ${item.owner}</span>
-            <span class="seller-rating">★ ${item.rating.toFixed(1)} (${item.reviews})</span>
+            <span>${item.location}</span>
+            <span>${item.owner}</span>
           </div>
         </div>
       </article>
@@ -318,7 +329,7 @@ function renderListings() {
   });
 }
 
-// Item Detail Modal (Buy / Donate / Exchange / Recycle / Chat)
+// Item Detail Modal
 function openItemModal(id) {
   const item = state.listings.find(i => i.id === id);
   if (!item) return;
@@ -328,39 +339,39 @@ function openItemModal(id) {
 
   const priceText = item.type === 'sell' ? `₹${item.price.toLocaleString('en-IN')}`
     : item.type === 'donate' ? 'Free (Donation)'
-    : item.type === 'exchange' ? 'Item Swap / Exchange'
+    : item.type === 'exchange' ? 'Open to Exchange / Swap'
     : 'Recyclable Material';
 
-  let actionLabel = 'Reserve / Buy Now';
+  let actionLabel = 'Buy / Request Item';
   if (item.type === 'donate') actionLabel = 'Request Donation';
   if (item.type === 'exchange') actionLabel = 'Propose Exchange';
-  if (item.type === 'recycle') actionLabel = 'Claim for Recycling';
+  if (item.type === 'recycle') actionLabel = 'Request for Recycling';
 
   container.innerHTML = `
     <div>
       <img class="item-detail-img" src="${item.image}" alt="${item.title}" />
-      <p style="margin-top:0.75rem; font-size:0.85rem; color:var(--text-muted);">
-        Posted by <strong>${item.owner}</strong> · ★ ${item.rating.toFixed(1)} (${item.reviews} reviews)
+      <p style="margin-top:0.75rem; font-size:0.86rem; color:var(--text-muted);">
+        Seller: <strong>${item.owner}</strong> · <span class="rating-pill">${item.rating.toFixed(1)} ★</span> (${item.reviews} reviews)
       </p>
     </div>
     <div>
-      <span class="type-tag ${item.type}" style="position:static; display:inline-block; margin-bottom:0.6rem;">${item.type}</span>
-      <h2 id="modal-item-title" style="margin-bottom:0.35rem;">${item.title}</h2>
-      <p style="font-size:1.2rem; font-weight:700; color:var(--primary); margin:0 0 0.75rem;">${priceText}</p>
-      <p style="font-size:0.88rem; color:var(--text-muted); margin:0 0 0.85rem;">
-        ${item.category} · Condition: ${item.condition} · ${item.location}
+      <span class="type-tag ${item.type}" style="position:static; display:inline-block; margin-bottom:0.55rem;">${item.type}</span>
+      <h2 style="margin:0 0 0.35rem;">${item.title}</h2>
+      <p style="font-size:1.25rem; font-weight:800; color:var(--primary); margin:0 0 0.65rem;">${priceText}</p>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin:0 0 0.85rem;">
+        ${item.category} · ${item.condition} · ${item.location}
       </p>
       <p style="margin:0 0 1rem;">${item.description}</p>
 
       ${item.type === 'exchange' || item.type === 'donate' ? `
         <div class="form-group">
-          <label for="action-note">${item.type === 'exchange' ? 'What item would you like to offer in exchange?' : 'Short note for the donor (optional)'}</label>
-          <input type="text" id="action-note" placeholder="${item.type === 'exchange' ? 'e.g., Wooden bookshelf in good condition' : 'e.g., Needed for community study center'}" />
+          <label for="action-note">${item.type === 'exchange' ? 'What item do you want to exchange for this?' : 'Short note for owner (optional)'}</label>
+          <input type="text" id="action-note" placeholder="${item.type === 'exchange' ? 'e.g., Wooden study table in good condition' : 'e.g., Can pick up this evening'}" />
         </div>
       ` : ''}
 
       <div class="detail-actions">
-        <button class="btn btn-primary" id="modal-primary-action">${actionLabel}</button>
+        <button class="btn btn-accent" id="modal-primary-action">${actionLabel}</button>
         <button class="btn btn-secondary" id="modal-message-btn">Message ${item.owner}</button>
       </div>
     </div>
@@ -370,22 +381,22 @@ function openItemModal(id) {
 
   document.getElementById('modal-primary-action').onclick = () => {
     const noteEl = document.getElementById('action-note');
-    const note = noteEl ? noteEl.value.trim() : 'Direct reservation';
+    const note = noteEl ? noteEl.value.trim() : 'Requested to buy / pick up';
     state.requests.unshift({
       id: `REQ-${Math.floor(100 + Math.random() * 900)}`,
       itemId: item.id,
       itemTitle: item.title,
+      owner: item.owner,
       type: item.type,
-      status: 'Requested',
+      stepIndex: 0,
       note: note || 'Interested in this item',
+      date: 'Just now',
       rated: false
     });
-    state.user.ecoPoints += 25;
-    addNotification(`You submitted a ${item.type} request for "${item.title}" (+25 Eco-Points).`);
     saveState();
     updateHeaderUser();
     modal.classList.add('hidden');
-    showToast(`Request sent for "${item.title}"!`);
+    showToast('Request placed! Track it in My Requests.');
   };
 
   document.getElementById('modal-message-btn').onclick = () => {
@@ -394,136 +405,107 @@ function openItemModal(id) {
   };
 }
 
-// Chat Module
-function openChatForItem(item) {
-  let thread = state.chats.find(c => c.person === item.owner && c.itemTitle === item.title);
-  if (!thread) {
-    thread = {
-      id: `chat-${Date.now()}`,
-      person: item.owner,
-      itemTitle: item.title,
-      messages: [
-        { sender: 'them', text: `Hi ${state.user.name}, feel free to ask any questions about "${item.title}".` }
-      ]
-    };
-    state.chats.unshift(thread);
-    saveState();
-  }
-  activeChatId = thread.id;
-  openChatModal();
-}
-
-function openChatModal() {
-  document.getElementById('chat-modal').classList.remove('hidden');
-  renderChat();
-}
-
-function renderChat() {
-  const threadsEl = document.getElementById('chat-threads');
-  const msgsEl = document.getElementById('chat-messages');
-
-  threadsEl.innerHTML = state.chats.map(c => `
-    <button class="chat-thread-btn ${c.id === activeChatId ? 'active' : ''}" data-id="${c.id}">
-      <strong style="display:block; font-size:0.88rem;">${c.person}</strong>
-      <small style="color:var(--text-muted); font-size:0.75rem;">${c.itemTitle}</small>
-    </button>
-  `).join('');
-
-  threadsEl.querySelectorAll('.chat-thread-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeChatId = btn.dataset.id;
-      renderChat();
-    });
-  });
-
-  const current = state.chats.find(c => c.id === activeChatId);
-  if (!current) {
-    msgsEl.innerHTML = '<p style="color:var(--text-muted);">No active conversations.</p>';
+// Step-by-Step Request Tracking
+function renderTracking() {
+  const container = document.getElementById('tracking-list');
+  if (state.requests.length === 0) {
+    container.innerHTML = `<div class="card-panel"><p style="margin:0; color:var(--text-muted);">No requests yet. Browse items on Home and send a request!</p></div>`;
     return;
   }
-  msgsEl.innerHTML = current.messages.map(m => `
-    <div class="chat-bubble ${m.sender}">${m.text}</div>
-  `).join('');
-  msgsEl.scrollTop = msgsEl.scrollHeight;
+
+  container.innerHTML = state.requests.map(req => {
+    const stepsHtml = TRACKING_STEPS.map((label, idx) => {
+      const cls = idx < req.stepIndex ? 'done' : idx === req.stepIndex ? 'current' : '';
+      return `
+        <div class="track-step ${cls}">
+          <div class="step-dot">${idx < req.stepIndex ? '✓' : idx + 1}</div>
+          <span class="step-label">${label}</span>
+        </div>
+      `;
+    }).join('');
+
+    const isDone = req.stepIndex >= TRACKING_STEPS.length - 1;
+
+    return `
+      <div class="track-card">
+        <div class="track-card-top">
+          <div>
+            <span class="track-id">Tracking ID: ${req.id} · ${req.type.toUpperCase()} · ${req.date}</span>
+            <h3 style="margin:0.25rem 0 0.2rem;">${req.itemTitle}</h3>
+            <small style="color:var(--text-muted);">Owner: ${req.owner || 'EcoShare Member'} · Note: ${req.note}</small>
+          </div>
+          <span class="status-pill">${TRACKING_STEPS[req.stepIndex]}</span>
+        </div>
+
+        <div class="track-stepper">${stepsHtml}</div>
+
+        <div class="track-actions">
+          ${!isDone ? `<button class="btn btn-primary btn-sm" onclick="advanceTracking('${req.id}')">Update Next Step →</button>` : ''}
+          ${isDone && !req.rated ? `<button class="btn btn-accent btn-sm" onclick="rateRequest('${req.id}')">★ Rate Experience</button>` : ''}
+          ${req.rated ? `<span class="status-pill">Rated ★ 5.0</span>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
-// Recycle Pickup Module
-function renderPickups() {
-  document.getElementById('recycle-eco-points').textContent = `${state.user.ecoPoints} pts`;
-  const list = document.getElementById('pickup-list');
-  if (state.pickups.length === 0) {
-    list.innerHTML = '<p style="color:var(--text-muted);">No pickups scheduled yet.</p>';
-    return;
-  }
-  list.innerHTML = state.pickups.map(p => `
-    <div class="list-row-card">
-      <div>
-        <strong>${p.material} (${p.weight} kg)</strong>
-        <small>${p.date} · ${p.address}</small>
-      </div>
-      <div style="text-align:right;">
-        <span class="status-pill">${p.status}</span>
-        <small style="display:block; margin-top:4px; color:var(--primary); font-weight:600;">+${p.points} pts</small>
-      </div>
-    </div>
-  `).join('');
-}
+window.advanceTracking = function(reqId) {
+  const req = state.requests.find(r => r.id === reqId);
+  if (!req || req.stepIndex >= TRACKING_STEPS.length - 1) return;
+  req.stepIndex += 1;
+  saveState();
+  renderTracking();
+  showToast(`Tracking updated: ${TRACKING_STEPS[req.stepIndex]}`);
+};
 
-// My Activity & Rating Module
-function renderActivity() {
-  const pts = state.user.ecoPoints;
-  document.getElementById('activity-eco-points').textContent = `${pts} Eco-Points`;
-  document.getElementById('user-badge-tier').textContent = pts >= 300 ? 'Planet Guardian' : pts >= 150 ? 'Eco Champion' : 'Green Starter';
+window.rateRequest = function(reqId) {
+  const req = state.requests.find(r => r.id === reqId);
+  if (!req) return;
+  req.rated = true;
+  saveState();
+  renderTracking();
+  showToast('Thank you for rating!');
+};
 
+// My Listings
+function renderMyListings() {
   const myListings = state.listings.filter(i => i.owner === state.user.name && i.status !== 'Removed');
-  const listingsEl = document.getElementById('my-listings-list');
-  listingsEl.innerHTML = myListings.length ? myListings.map(i => `
+  const el = document.getElementById('my-listings-list');
+  el.innerHTML = myListings.length ? myListings.map(i => `
     <div class="list-row-card">
       <div>
         <strong>${i.title}</strong>
-        <small>${i.type.toUpperCase()} · ${i.status}</small>
+        <small>${i.type.toUpperCase()} · ${i.category} · ${i.status}</small>
       </div>
       <button class="btn btn-sm btn-danger" onclick="deleteListing(${i.id})">Remove</button>
     </div>
-  `).join('') : '<p style="color:var(--text-muted);">You haven’t posted any items yet.</p>';
-
-  const reqEl = document.getElementById('my-requests-list');
-  reqEl.innerHTML = state.requests.length ? state.requests.map(r => `
-    <div class="list-row-card">
-      <div>
-        <strong>${r.itemTitle}</strong>
-        <small>${r.type.toUpperCase()} · ${r.note}</small>
-      </div>
-      <div style="display:flex; align-items:center; gap:0.5rem;">
-        <span class="status-pill">${r.status}</span>
-        ${!r.rated ? `<button class="btn btn-sm btn-secondary" onclick="rateTransaction('${r.id}')">★ Rate</button>` : '<small>Rated ★5</small>'}
-      </div>
-    </div>
-  `).join('') : '<p style="color:var(--text-muted);">No requests or transactions yet.</p>';
+  `).join('') : '<p style="color:var(--text-muted); margin:0;">You haven’t posted any items yet. Click "+ Add Item" to post one!</p>';
 }
 
 window.deleteListing = function(id) {
   const item = state.listings.find(i => i.id === id);
   if (item) item.status = 'Removed';
   saveState();
-  renderActivity();
+  renderMyListings();
   renderListings();
   showToast('Listing removed.');
 };
 
-window.rateTransaction = function(reqId) {
-  const req = state.requests.find(r => r.id === reqId);
-  if (!req) return;
-  req.rated = true;
-  req.status = 'Completed';
-  state.user.ecoPoints += 15;
-  saveState();
-  updateHeaderUser();
-  renderActivity();
-  showToast('Thank you for rating! +15 Eco-Points awarded.');
-};
+// Recycle Pickups
+function renderPickups() {
+  const list = document.getElementById('pickup-list');
+  list.innerHTML = state.pickups.length ? state.pickups.map(p => `
+    <div class="list-row-card">
+      <div>
+        <strong>${p.material} (${p.weight} kg)</strong>
+        <small>${p.date} · ${p.address}</small>
+      </div>
+      <span class="status-pill">${p.status}</span>
+    </div>
+  `).join('') : '<p style="color:var(--text-muted);">No pickups scheduled yet.</p>';
+}
 
-// Admin Module
+// Admin
 function renderAdmin() {
   const active = state.listings.filter(i => i.status !== 'Removed');
   const pending = active.filter(i => i.status === 'Pending');
@@ -562,65 +544,146 @@ window.adminRemove = function(id) {
   saveState();
   renderAdmin();
   renderListings();
-  showToast('Listing removed by admin.');
+  showToast('Listing removed.');
 };
 
-// Notifications & User Header
-function addNotification(text) {
-  state.notifications.unshift({ id: Date.now(), text, time: 'Just now', unread: true });
-  renderNotifications();
+// Chat
+function openChatForItem(item) {
+  let thread = state.chats.find(c => c.person === item.owner && c.itemTitle === item.title);
+  if (!thread) {
+    thread = {
+      id: `chat-${Date.now()}`,
+      person: item.owner,
+      itemTitle: item.title,
+      messages: [{ sender: 'them', text: `Hi ${state.user.name}, ask me anything about "${item.title}".` }]
+    };
+    state.chats.unshift(thread);
+    saveState();
+  }
+  activeChatId = thread.id;
+  openChatModal();
 }
 
-function renderNotifications() {
-  const unreadCount = state.notifications.filter(n => n.unread).length;
-  const badge = document.getElementById('notif-badge');
-  badge.textContent = unreadCount;
-  badge.classList.toggle('hidden', unreadCount === 0);
+function openChatModal() {
+  document.getElementById('chat-modal').classList.remove('hidden');
+  renderChat();
+}
 
-  const list = document.getElementById('notif-list');
-  list.innerHTML = state.notifications.map(n => `
-    <li class="notif-item ${n.unread ? 'unread' : ''}">
-      ${n.text}
-      <span class="notif-time">${n.time}</span>
-    </li>
+function renderChat() {
+  const threadsEl = document.getElementById('chat-threads');
+  const msgsEl = document.getElementById('chat-messages');
+
+  threadsEl.innerHTML = state.chats.map(c => `
+    <button class="chat-thread-btn ${c.id === activeChatId ? 'active' : ''}" data-id="${c.id}">
+      <strong style="display:block; font-size:0.86rem;">${c.person}</strong>
+      <small style="color:var(--text-muted); font-size:0.74rem;">${c.itemTitle}</small>
+    </button>
   `).join('');
+
+  threadsEl.querySelectorAll('.chat-thread-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeChatId = btn.dataset.id;
+      renderChat();
+    });
+  });
+
+  const current = state.chats.find(c => c.id === activeChatId);
+  if (!current) {
+    msgsEl.innerHTML = '<p style="color:var(--text-muted);">No active messages.</p>';
+    return;
+  }
+  msgsEl.innerHTML = current.messages.map(m => `<div class="chat-bubble ${m.sender}">${m.text}</div>`).join('');
+  msgsEl.scrollTop = msgsEl.scrollHeight;
 }
 
-function updateHeaderUser() {
-  document.getElementById('user-name-label').textContent = state.user.name;
-  document.getElementById('user-avatar').textContent = state.user.name.charAt(0).toUpperCase();
-  document.getElementById('recycle-eco-points').textContent = `${state.user.ecoPoints} pts`;
-}
-
-// Event Listeners
+// Init
 document.addEventListener('DOMContentLoaded', () => {
   applyLanguage();
+  renderAuthVisibility();
   updateHeaderUser();
-  renderNotifications();
   renderListings();
 
-  // Default recycle date to tomorrow
   const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
   document.getElementById('recycle-date').value = tomorrow;
 
-  // Nav tabs
-  document.querySelectorAll('.nav-tab').forEach(btn => {
+  // Auth Tabs & Forms
+  document.getElementById('tab-login').addEventListener('click', () => {
+    document.getElementById('tab-login').classList.add('active');
+    document.getElementById('tab-register').classList.remove('active');
+    document.getElementById('login-form').classList.remove('hidden');
+    document.getElementById('register-form').classList.add('hidden');
+  });
+
+  document.getElementById('tab-register').addEventListener('click', () => {
+    document.getElementById('tab-register').classList.add('active');
+    document.getElementById('tab-login').classList.remove('active');
+    document.getElementById('register-form').classList.remove('hidden');
+    document.getElementById('login-form').classList.add('hidden');
+  });
+
+  const completeLogin = () => {
+    state.loggedIn = true;
+    saveState();
+    renderAuthVisibility();
+    updateHeaderUser();
+    renderListings();
+    showToast(`Welcome, ${state.user.name}!`);
+  };
+
+  document.getElementById('login-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const emailInput = document.getElementById('login-email').value.trim();
+    if (emailInput && !emailInput.includes('ananya')) {
+      state.user.email = emailInput;
+      state.user.name = emailInput.split('@')[0];
+    }
+    completeLogin();
+  });
+
+  document.getElementById('demo-login-btn').addEventListener('click', completeLogin);
+
+  document.getElementById('register-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.user.name = document.getElementById('reg-name').value.trim();
+    state.user.email = document.getElementById('reg-email').value.trim();
+    state.user.city = document.getElementById('reg-city').value.trim();
+    completeLogin();
+  });
+
+  // Logout
+  const doLogout = () => {
+    state.loggedIn = false;
+    saveState();
+    document.getElementById('profile-dropdown').classList.add('hidden');
+    document.getElementById('profile-modal').classList.add('hidden');
+    renderAuthVisibility();
+    showToast('Logged out successfully.');
+  };
+  document.getElementById('menu-logout').addEventListener('click', doLogout);
+  document.getElementById('modal-logout-btn').addEventListener('click', doLogout);
+
+  // Navigation
+  document.querySelectorAll('.sub-nav-btn').forEach(btn => {
     btn.addEventListener('click', () => switchView(btn.dataset.view));
   });
-
-  document.getElementById('hero-explore-btn').addEventListener('click', () => {
-    document.getElementById('marketplace-catalog').scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('brand-logo').addEventListener('click', (e) => {
+    e.preventDefault();
+    switchView('marketplace');
   });
-  document.getElementById('hero-recycle-btn').addEventListener('click', () => switchView('recycle'));
+  document.getElementById('nav-requests-btn').addEventListener('click', () => switchView('requests'));
+  document.getElementById('banner-track-btn').addEventListener('click', () => switchView('requests'));
 
-  // Language toggle
-  document.getElementById('lang-toggle-btn').addEventListener('click', () => {
-    state.lang = state.lang === 'en' ? 'kn' : 'en';
-    saveState();
-    applyLanguage();
+  // Category Strip
+  document.querySelectorAll('#category-strip .cat-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#category-strip .cat-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeCategoryFilter = chip.dataset.cat;
+      renderListings();
+    });
   });
 
-  // Type filter pills
+  // Type Pills
   document.querySelectorAll('.type-pill').forEach(pill => {
     pill.addEventListener('click', () => {
       document.querySelectorAll('.type-pill').forEach(p => p.classList.remove('active'));
@@ -631,27 +694,52 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('search-input').addEventListener('input', renderListings);
-  document.getElementById('category-filter').addEventListener('change', renderListings);
   document.getElementById('sort-filter').addEventListener('change', renderListings);
 
-  // Notifications dropdown
-  document.getElementById('notif-btn').addEventListener('click', (e) => {
-    e.stopPropagation();
-    document.getElementById('notif-panel').classList.toggle('hidden');
-  });
-  document.getElementById('mark-read-btn').addEventListener('click', () => {
-    state.notifications.forEach(n => n.unread = false);
+  // Language Toggle
+  document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+    state.lang = state.lang === 'en' ? 'kn' : 'en';
     saveState();
-    renderNotifications();
-  });
-  document.addEventListener('click', () => {
-    document.getElementById('notif-panel').classList.add('hidden');
+    applyLanguage();
   });
 
-  // Post Item Modal
-  const openPostModal = () => document.getElementById('post-modal').classList.remove('hidden');
-  document.getElementById('post-item-btn').addEventListener('click', openPostModal);
-  document.getElementById('activity-post-btn').addEventListener('click', openPostModal);
+  // Profile Dropdown
+  document.getElementById('profile-menu-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    document.getElementById('profile-dropdown').classList.toggle('hidden');
+  });
+  document.addEventListener('click', () => document.getElementById('profile-dropdown').classList.add('hidden'));
+
+  document.getElementById('menu-my-listings').addEventListener('click', () => switchView('listings'));
+  document.getElementById('menu-recycle').addEventListener('click', () => switchView('recycle'));
+  document.getElementById('menu-admin').addEventListener('click', () => switchView('admin'));
+
+  // Manage Profile Modal
+  document.getElementById('menu-manage-profile').addEventListener('click', () => {
+    document.getElementById('prof-name').value = state.user.name;
+    document.getElementById('prof-email').value = state.user.email;
+    document.getElementById('prof-phone').value = state.user.phone || '';
+    document.getElementById('prof-city').value = state.user.city;
+    document.getElementById('profile-modal').classList.remove('hidden');
+  });
+  document.getElementById('close-profile-modal').addEventListener('click', () => document.getElementById('profile-modal').classList.add('hidden'));
+  document.getElementById('profile-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.user.name = document.getElementById('prof-name').value.trim();
+    state.user.email = document.getElementById('prof-email').value.trim();
+    state.user.phone = document.getElementById('prof-phone').value.trim();
+    state.user.city = document.getElementById('prof-city').value.trim();
+    saveState();
+    updateHeaderUser();
+    document.getElementById('profile-modal').classList.add('hidden');
+    showToast('Profile updated!');
+  });
+
+  // Add Item Modal
+  const openPost = () => document.getElementById('post-modal').classList.remove('hidden');
+  document.getElementById('post-item-btn').addEventListener('click', openPost);
+  document.getElementById('banner-add-btn').addEventListener('click', openPost);
+  document.getElementById('listings-add-btn').addEventListener('click', openPost);
   document.getElementById('close-post-modal').addEventListener('click', () => document.getElementById('post-modal').classList.add('hidden'));
   document.getElementById('cancel-post-btn').addEventListener('click', () => document.getElementById('post-modal').classList.add('hidden'));
 
@@ -679,65 +767,30 @@ document.addEventListener('DOMContentLoaded', () => {
       createdAt: Date.now()
     };
     state.listings.unshift(newItem);
-    state.user.ecoPoints += 30;
-    addNotification(`Your listing "${newItem.title}" is live! (+30 Eco-Points)`);
     saveState();
-    updateHeaderUser();
     renderListings();
     e.target.reset();
     document.getElementById('post-modal').classList.add('hidden');
-    showToast('Item published to EcoShare!');
+    showToast('Item added to EcoShare!');
   });
 
   // Recycle Pickup Form
-  document.getElementById('recycle-weight').addEventListener('input', (e) => {
-    const pts = Math.max(10, (Number(e.target.value) || 1) * 10);
-    document.getElementById('estimated-pts').textContent = `+${pts} Eco-Points`;
-  });
-
   document.getElementById('recycle-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    const weight = Number(document.getElementById('recycle-weight').value) || 1;
-    const pts = weight * 10;
     const pickup = {
       id: `PK-${Math.floor(100 + Math.random() * 900)}`,
       material: document.getElementById('recycle-material').value,
-      weight,
+      weight: Number(document.getElementById('recycle-weight').value) || 1,
       date: document.getElementById('recycle-date').value,
       address: document.getElementById('recycle-address').value.trim(),
-      status: 'Scheduled',
-      points: pts
+      status: 'Pickup Scheduled'
     };
     state.pickups.unshift(pickup);
-    state.user.ecoPoints += pts;
-    addNotification(`Recycling pickup ${pickup.id} scheduled (+${pts} Eco-Points).`);
     saveState();
-    updateHeaderUser();
     renderPickups();
     e.target.reset();
     document.getElementById('recycle-date').value = tomorrow;
-    showToast(`Pickup scheduled! Earned +${pts} Eco-Points.`);
-  });
-
-  // Auth / Profile Modal
-  document.getElementById('user-profile-btn').addEventListener('click', () => {
-    document.getElementById('auth-name').value = state.user.name;
-    document.getElementById('auth-email').value = state.user.email;
-    document.getElementById('auth-city').value = state.user.city;
-    document.getElementById('auth-role').value = state.user.role;
-    document.getElementById('auth-modal').classList.remove('hidden');
-  });
-  document.getElementById('close-auth-modal').addEventListener('click', () => document.getElementById('auth-modal').classList.add('hidden'));
-  document.getElementById('auth-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    state.user.name = document.getElementById('auth-name').value.trim();
-    state.user.email = document.getElementById('auth-email').value.trim();
-    state.user.city = document.getElementById('auth-city').value.trim();
-    state.user.role = document.getElementById('auth-role').value;
-    saveState();
-    updateHeaderUser();
-    document.getElementById('auth-modal').classList.add('hidden');
-    showToast('Profile updated!');
+    showToast('Recycling pickup scheduled!');
   });
 
   // Chat Modal
@@ -753,12 +806,11 @@ document.addEventListener('DOMContentLoaded', () => {
     input.value = '';
     saveState();
     renderChat();
-
     setTimeout(() => {
-      current.messages.push({ sender: 'them', text: 'Thanks for reaching out! Would tomorrow evening work for pickup?' });
+      current.messages.push({ sender: 'them', text: 'Sure! Let me know what time works for pickup.' });
       saveState();
       renderChat();
-    }, 600);
+    }, 500);
   });
 
   // Item Modal Close
